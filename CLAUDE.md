@@ -21,5 +21,5 @@ Quien trabaja aquí es Paola, organizadora del evento. Está aprendiendo a usar 
 ## Reglas técnicas
 - Es una página estática: un solo `index.html` con CSS y JavaScript adentro, e imágenes en `img/`. No hace falta instalar nada.
 - Debe verse bien en celular (la mayoría de la gente entra desde Instagram).
-- El formulario de la sección "Registro" es de muestra. El registro real vive en la app de Google Apps Script de la boletera; cuando esté publicada, se enlaza o incrusta aquí.
+- El registro real vive en la app de Google Apps Script de la boletera. La página enlaza a `/registro`, y el archivo `_redirects` (de Netlify) lo manda a la dirección de la boletera. Si la dirección de la boletera cambia, solo se cambia en `_redirects`.
 - Nunca pongas datos privados en este repositorio (CLABE, correos de asistentes, PIN de staff): el repositorio es público.

@@ -64,21 +64,18 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 
 .fase .fechas { color: var(--humo); font-size: 14px; }
 .nota { color: var(--humo); font-size: 14px; margin-top: 18px; }
 
-/* REGISTRO (vista previa) */
+/* REGISTRO */
 .registro { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: start; margin-top: 28px; }
 .pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: paso; }
 .pasos li { counter-increment: paso; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
 .pasos li::before { content: counter(paso); font-family: var(--display); font-weight: 700; font-size: 22px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--brasa); border: 1px solid var(--fuego); color: var(--llama); }
 .pasos b { display: block; font-size: 16px; }
 .pasos span { color: var(--humo); font-size: 14px; }
-.form-demo { background: var(--brasa); border: 1px solid var(--ceniza); border-radius: 18px; padding: 22px; display: grid; gap: 12px; min-width: 0; }
-.form-demo label { font-size: 13px; font-weight: 600; display: grid; gap: 6px; }
-.form-demo input, .form-demo select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--ceniza); background: var(--carbon); color: var(--hueso); font: inherit; }
-.form-demo input:focus, .form-demo select:focus { outline: 2px solid var(--fuego); outline-offset: 1px; }
-.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.form-demo button { margin-top: 6px; padding: 14px; border: 0; border-radius: 12px; background: var(--fuego); color: #1a0600; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
-.demo-aviso { font-size: 12px; color: var(--humo); text-align: center; margin: 0; }
-#demoMsg { min-height: 1.2em; font-size: 14px; color: var(--llama); margin: 0; text-align: center; }
+.ir-registro { background: var(--brasa); border: 1px solid var(--ceniza); border-radius: 18px; padding: 28px 22px; display: grid; gap: 14px; text-align: center; min-width: 0; }
+.ir-registro p { margin: 0; color: var(--humo); font-size: 15px; }
+.boton-registro { display: block; padding: 20px 16px; border-radius: 14px; background: var(--fuego); color: #1a0600; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; transition: transform .15s ease, background .15s ease; }
+.boton-registro:hover { background: var(--llama); transform: translateY(-2px); }
+.boton-registro:focus-visible { outline: 2px solid var(--hueso); outline-offset: 3px; }
 
 /* SEDE */
 .sede { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 24px; }
@@ -100,16 +97,12 @@ footer img { display: block; width: 100%; max-width: 760px; margin: 0 auto; -web
 footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
 .ig { font-family: var(--display); font-size: 22px; letter-spacing: .06em; color: var(--hueso); text-decoration: none; }
 
-.preview-banda { background: var(--fuego); color: #1a0600; text-align: center; font-size: 13px; font-weight: 600; padding-block: 8px; }
-
 @media (max-width: 520px) {
   .geneva { grid-template-columns: 1fr; }
-  .fila { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .hero canvas { display: none; } .cta { transition: none; } }
 </style>
 
-<div class="preview-banda"><div class="envoltura">Vista previa · todavía no está publicada</div></div>
 
 <header class="hero">
   <img src="img/hero.jpg" alt="Masters Sensual Flow · Cuerpo, Mente, Alma · Tercera edición">
@@ -117,7 +110,7 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
   <div class="hero-texto envoltura">
     <div class="fecha">17 y 18 de abril · 2027</div>
     <div class="sede-corta">Centro Social y Cultural Ícaro · Ciudad de México</div>
-    <a class="cta" href="#registro">Comprar Full Pass <small>$1,800 en Lanzamiento</small></a>
+    <a class="cta" href="/registro">Comprar Full Pass <small>$1,800 en Lanzamiento</small></a>
     <div class="cuenta" aria-label="Cuenta regresiva al evento">
       <div><b id="cDias">–</b><span>días</span></div>
       <div><b id="cHoras">–</b><span>horas</span></div>
@@ -165,17 +158,11 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
           <li><div><b>Sube tu comprobante</b><span>Recibes tu folio al momento.</span></div></li>
           <li><div><b>Recibe tu boleto</b><span>Te llega por correo con tu QR para la entrada.</span></div></li>
         </ol>
-        <form class="form-demo" id="demo" novalidate>
-          <label for="dNombre">Nombre completo<input id="dNombre" autocomplete="name" placeholder="Como aparecerá en tu boleto"></label>
-          <label for="dCorreo">Correo<input id="dCorreo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"></label>
-          <div class="fila">
-            <label for="dRol">Rol<select id="dRol"><option>Leader</option><option>Follower</option><option>Ambos</option></select></label>
-            <label for="dNivel">Nivel<select id="dNivel"><option>Principiante</option><option>Intermedio</option><option>Avanzado</option><option>Profesional</option></select></label>
-          </div>
-          <button type="submit">Continuar al pago</button>
-          <p id="demoMsg" role="status"></p>
-          <p class="demo-aviso">Vista previa del formulario. En la versión publicada aquí va el registro real con pago y comprobante.</p>
-        </form>
+        <div class="ir-registro">
+          <p>El registro y el pago se hacen en nuestra boletera oficial.</p>
+          <a class="boton-registro" href="/registro">Registrarme</a>
+          <p>Ten a la mano tu comprobante de transferencia.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -219,7 +206,7 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
 <footer>
   <img src="img/2027.jpg" alt="2027">
   <div class="envoltura">
-    <a class="ig" href="https://instagram.com/mastersensualflow" target="_blank" rel="noopener">@mastersensualflow</a>
+    <a class="ig" href="https://instagram.com/masterssensualflow" target="_blank" rel="noopener">@masterssensualflow</a>
     <p>Cuerpo · Mente · Alma</p>
   </div>
 </footer>
@@ -255,10 +242,6 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
   }
   tick(); setInterval(tick, 30000);
 
-  document.getElementById('demo').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('demoMsg').textContent = 'En la versión publicada aquí sigues al pago y al comprobante.';
-  });
 
   // Brasas que suben sobre el arte del póster
   var cv = document.getElementById('brasas');
