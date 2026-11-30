@@ -1,0 +1,286 @@
+<title>Master Sensual Flow 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: póster en fuego arriba, luego bandas oscuras que bajan como brasas: programa, precios, registro, sede, preguntas. */
+:root {
+  color-scheme: dark;
+  --carbon: #0d0503;
+  --brasa: #1a0905;
+  --ceniza: #3a1a0e;
+  --fuego: #ff6a13;
+  --llama: #ffb347;
+  --hueso: #fff1e6;
+  --humo: #cfa38b;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--carbon); color: var(--hueso); font: 400 16px/1.6 var(--texto); }
+a { color: inherit; }
+.envoltura { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* HERO */
+.hero { position: relative; overflow: hidden; background: var(--carbon); }
+.hero img { display: block; width: 100%; max-width: 760px; margin: 0 auto; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-texto { position: relative; text-align: center; margin-top: -48px; padding-block: 0 48px; display: grid; gap: 18px; justify-items: center; }
+.fecha { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 6vw, 48px); letter-spacing: .12em; text-transform: uppercase; line-height: 1.1; text-wrap: balance; }
+.sede-corta { color: var(--humo); font-weight: 500; letter-spacing: .04em; }
+.cta { display: inline-flex; align-items: center; gap: 12px; background: var(--fuego); color: #1a0600; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 16px 28px; border-radius: 999px; box-shadow: 0 0 0 1px #ffa15c inset, 0 10px 40px -8px rgba(255,106,19,.65); transition: transform .2s, box-shadow .2s; }
+.cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 1px #ffd0a3 inset, 0 16px 50px -8px rgba(255,106,19,.85); outline: none; }
+.cta small { font-family: var(--texto); font-weight: 600; font-size: 13px; letter-spacing: 0; text-transform: none; background: rgba(0,0,0,.18); padding: 4px 10px; border-radius: 999px; }
+.cuenta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.cuenta div { min-width: 74px; padding: 10px 8px; border: 1px solid var(--ceniza); border-radius: 12px; background: var(--brasa); text-align: center; }
+.cuenta b { display: block; font-family: var(--display); font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cuenta span { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--humo); }
+
+/* SECCIONES */
+section { padding-block: 64px; border-top: 1px solid var(--ceniza); }
+.eyebrow { font-family: var(--display); color: var(--llama); text-transform: uppercase; letter-spacing: .2em; font-size: 14px; font-weight: 500; margin: 0 0 8px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 56px); line-height: 1.02; text-transform: uppercase; margin: 0 0 16px; text-wrap: balance; }
+.lead { max-width: 62ch; color: var(--humo); font-size: 17px; margin: 0; }
+
+.pilares { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; margin-top: 36px; background: var(--ceniza); border: 1px solid var(--ceniza); border-radius: 18px; overflow: hidden; }
+.pilar { background: var(--brasa); padding: 26px 22px; min-width: 0; }
+.pilar h3 { font-family: var(--display); font-weight: 600; font-size: 26px; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; }
+.pilar p { margin: 0; color: var(--humo); font-size: 15px; }
+.pilar .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--llama); border: 1px solid var(--ceniza); padding: 3px 10px; border-radius: 999px; margin-bottom: 14px; }
+
+.geneva { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 22px; border-radius: 18px; background: linear-gradient(100deg, rgba(255,106,19,.18), rgba(255,106,19,0) 70%), var(--brasa); border: 1px solid #5a2a14; }
+.geneva b { font-family: var(--display); font-size: 44px; color: var(--fuego); line-height: 1; }
+.geneva p { margin: 0; min-width: 0; }
+
+/* PRECIOS */
+.fases { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 32px; }
+.fase { padding: 24px; border-radius: 18px; border: 1px solid var(--ceniza); background: var(--brasa); display: grid; gap: 6px; align-content: start; }
+.fase.activa { border-color: var(--fuego); box-shadow: 0 0 0 1px var(--fuego) inset, 0 20px 60px -30px rgba(255,106,19,.9); }
+.fase .nombre { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-size: 18px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.fase .estado { font-family: var(--texto); font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 3px 9px; border-radius: 999px; background: var(--fuego); color: #1a0600; }
+.fase .estado.prox { background: transparent; color: var(--humo); border: 1px solid var(--ceniza); }
+.fase .precio { font-family: var(--display); font-size: 52px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.fase .precio small { font-size: 18px; color: var(--humo); font-weight: 500; }
+.fase .fechas { color: var(--humo); font-size: 14px; }
+.nota { color: var(--humo); font-size: 14px; margin-top: 18px; }
+
+/* REGISTRO (vista previa) */
+.registro { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: start; margin-top: 28px; }
+.pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: paso; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+.pasos li::before { content: counter(paso); font-family: var(--display); font-weight: 700; font-size: 22px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--brasa); border: 1px solid var(--fuego); color: var(--llama); }
+.pasos b { display: block; font-size: 16px; }
+.pasos span { color: var(--humo); font-size: 14px; }
+.form-demo { background: var(--brasa); border: 1px solid var(--ceniza); border-radius: 18px; padding: 22px; display: grid; gap: 12px; min-width: 0; }
+.form-demo label { font-size: 13px; font-weight: 600; display: grid; gap: 6px; }
+.form-demo input, .form-demo select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--ceniza); background: var(--carbon); color: var(--hueso); font: inherit; }
+.form-demo input:focus, .form-demo select:focus { outline: 2px solid var(--fuego); outline-offset: 1px; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-demo button { margin-top: 6px; padding: 14px; border: 0; border-radius: 12px; background: var(--fuego); color: #1a0600; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.demo-aviso { font-size: 12px; color: var(--humo); text-align: center; margin: 0; }
+#demoMsg { min-height: 1.2em; font-size: 14px; color: var(--llama); margin: 0; text-align: center; }
+
+/* SEDE */
+.sede { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 24px; }
+.dato { padding: 20px 0; border-bottom: 1px solid var(--ceniza); display: grid; gap: 2px; }
+.dato span { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--humo); }
+.dato b { font-size: 17px; font-weight: 600; }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--ceniza); padding: 18px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::after { content: "+"; font-family: var(--display); color: var(--fuego); font-size: 24px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+summary:focus-visible { outline: 2px solid var(--fuego); outline-offset: 4px; }
+details p { color: var(--humo); margin: 10px 0 0; max-width: 64ch; }
+
+/* PIE */
+footer { border-top: 1px solid var(--ceniza); text-align: center; padding-block: 0 40px; }
+footer img { display: block; width: 100%; max-width: 760px; margin: 0 auto; -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%); }
+footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
+.ig { font-family: var(--display); font-size: 22px; letter-spacing: .06em; color: var(--hueso); text-decoration: none; }
+
+.preview-banda { background: var(--fuego); color: #1a0600; text-align: center; font-size: 13px; font-weight: 600; padding-block: 8px; }
+
+@media (max-width: 520px) {
+  .geneva { grid-template-columns: 1fr; }
+  .fila { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .hero canvas { display: none; } .cta { transition: none; } }
+</style>
+
+<div class="preview-banda"><div class="envoltura">Vista previa · todavía no está publicada</div></div>
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="Masters Sensual Flow · Cuerpo, Mente, Alma · Tercera edición">
+  <canvas id="brasas" aria-hidden="true"></canvas>
+  <div class="hero-texto envoltura">
+    <div class="fecha">17 y 18 de abril · 2027</div>
+    <div class="sede-corta">Centro Social y Cultural Ícaro · Ciudad de México</div>
+    <a class="cta" href="#registro">Comprar Full Pass <small>$1,800 en Lanzamiento</small></a>
+    <div class="cuenta" aria-label="Cuenta regresiva al evento">
+      <div><b id="cDias">–</b><span>días</span></div>
+      <div><b id="cHoras">–</b><span>horas</span></div>
+      <div><b id="cMin">–</b><span>min</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="que-es">
+    <div class="envoltura">
+      <p class="eyebrow">Tercera edición</p>
+      <h2>Entrena la técnica del baile social</h2>
+      <p class="lead">Master Sensual Flow es un fin de semana para bailar mejor en la pista: técnica de conexión, musicalidad y movimiento pensados para el social de bachata. Dos días de clases, competencia y social.</p>
+      <div class="pilares">
+        <div class="pilar"><span class="tag">Entrenamiento</span><h3>Clases y masterclass</h3><p>Bloques de técnica aplicada al social, con un programa distinto al de otros congresos.</p></div>
+        <div class="pilar"><span class="tag">Competencia</span><h3>Jack and Jill</h3><p>Categorías Principiantes y Abierta. Requiere Full Pass y su inscripción se hace aparte.</p></div>
+        <div class="pilar"><span class="tag">Competencia</span><h3>Jam Sessions</h3><p>Batallas 1 a 1 de solistas, junto con Bachata Social Congress Colombia.</p></div>
+        <div class="pilar"><span class="tag">Social</span><h3>Dos noches de social</h3><p>Para poner en la pista todo lo que entrenaste en el día.</p></div>
+      </div>
+      <div class="geneva">
+        <b>GENEVA</b>
+        <p>Último evento en México con pase a la <strong>Geneva World Bachata Cup</strong>. El primer lugar leader y el primer lugar follower del Jack and Jill pasan directo a la final.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <div class="envoltura">
+      <p class="eyebrow">Full Pass</p>
+      <h2>Entre antes, mejor precio</h2>
+      <div class="fases" id="fases"></div>
+      <p class="nota">Pago por transferencia SPEI, sin comisiones extra. Tu boleto con código QR llega a tu correo cuando validamos tu pago.</p>
+    </div>
+  </section>
+
+  <section id="registro">
+    <div class="envoltura">
+      <p class="eyebrow">Registro</p>
+      <h2>Aparta tu lugar</h2>
+      <div class="registro">
+        <ol class="pasos">
+          <li><div><b>Llena tus datos</b><span>Nombre, correo, WhatsApp, rol y nivel.</span></div></li>
+          <li><div><b>Transfiere el monto de tu fase</b><span>Te mostramos la CLABE y el monto exacto.</span></div></li>
+          <li><div><b>Sube tu comprobante</b><span>Recibes tu folio al momento.</span></div></li>
+          <li><div><b>Recibe tu boleto</b><span>Te llega por correo con tu QR para la entrada.</span></div></li>
+        </ol>
+        <form class="form-demo" id="demo" novalidate>
+          <label for="dNombre">Nombre completo<input id="dNombre" autocomplete="name" placeholder="Como aparecerá en tu boleto"></label>
+          <label for="dCorreo">Correo<input id="dCorreo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"></label>
+          <div class="fila">
+            <label for="dRol">Rol<select id="dRol"><option>Leader</option><option>Follower</option><option>Ambos</option></select></label>
+            <label for="dNivel">Nivel<select id="dNivel"><option>Principiante</option><option>Intermedio</option><option>Avanzado</option><option>Profesional</option></select></label>
+          </div>
+          <button type="submit">Continuar al pago</button>
+          <p id="demoMsg" role="status"></p>
+          <p class="demo-aviso">Vista previa del formulario. En la versión publicada aquí va el registro real con pago y comprobante.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="artistas">
+    <div class="envoltura">
+      <p class="eyebrow">Line up</p>
+      <h2>Artistas</h2>
+      <p class="lead">Muy pronto anunciamos a los maestros de esta edición. Síguenos en Instagram para enterarte primero.</p>
+    </div>
+  </section>
+
+  <section id="sede">
+    <div class="envoltura">
+      <p class="eyebrow">Dónde</p>
+      <h2>La sede</h2>
+      <div class="sede">
+        <div>
+          <div class="dato"><span>Lugar</span><b>Centro Social y Cultural Ícaro</b></div>
+          <div class="dato"><span>Dirección</span><b>C. Amado Nervo 53, Col. Agricultura, Ciudad de México</b></div>
+        </div>
+        <div>
+          <div class="dato"><span>Fechas</span><b>Sábado 17 y domingo 18 de abril de 2027</b></div>
+          <div class="dato"><span>Espacios</span><b>Una explanada grande y un piso superior abierto</b></div>
+        </div>
+      </div>
+      <p class="nota"><a href="https://www.google.com/maps/search/?api=1&query=C.+Amado+Nervo+53,+Agricultura,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="envoltura">
+      <p class="eyebrow">Dudas</p>
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿Cómo pago mi pase?</summary><p>Por transferencia SPEI a la cuenta que aparece en el registro. Subes tu comprobante en el mismo formulario y en cuanto validamos el pago te llega tu boleto por correo.</p></details>
+      <details><summary>¿Puedo competir en Jack and Jill?</summary><p>Sí, si tienes Full Pass. La inscripción al Jack and Jill se hace en un formulario aparte, con su propio pago.</p></details>
+      <details><summary>¿Qué necesito para entrar?</summary><p>Tu código QR, en el celular o impreso. Cada boleto es personal y entra una sola vez.</p></details>
+      <details><summary>¿Puedo llevar bebidas alcohólicas?</summary><p>No. La sede no permite alcohol. Habrá venta de comida y bebidas.</p></details>
+      <details><summary>¿El precio sube?</summary><p>Sí, por fases: Lanzamiento, Preventa y Última fase. El precio que pagas es el de la fase en la que te registras.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="img/2027.jpg" alt="2027">
+  <div class="envoltura">
+    <a class="ig" href="https://instagram.com/mastersensualflow" target="_blank" rel="noopener">@mastersensualflow</a>
+    <p>Cuerpo · Mente · Alma</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var FASES = [
+    { nombre: 'Lanzamiento', precio: 1800, desde: '2026-11-30', hasta: '2026-12-31', texto: '30 nov al 31 dic 2026' },
+    { nombre: 'Preventa', precio: 2100, desde: '2027-01-01', hasta: '2027-02-28', texto: '1 ene al 28 feb 2027' },
+    { nombre: 'Última fase', precio: 2400, desde: '2027-03-01', hasta: '2027-04-10', texto: '1 mar al 10 abr 2027' }
+  ];
+  var hoy = new Date().toISOString().slice(0, 10);
+  var box = document.getElementById('fases');
+  FASES.forEach(function (f) {
+    var activa = hoy >= f.desde && hoy <= f.hasta, pasada = hoy > f.hasta;
+    var d = document.createElement('div');
+    d.className = 'fase' + (activa ? ' activa' : '');
+    d.innerHTML = '<div class="nombre"><span></span><span class="estado' + (activa ? '' : ' prox') + '"></span></div>' +
+      '<div class="precio"></div><div class="fechas"></div>';
+    d.querySelector('.nombre span').textContent = f.nombre;
+    d.querySelector('.estado').textContent = activa ? 'AHORA' : (pasada ? 'CERRADA' : 'PRÓXIMA');
+    d.querySelector('.precio').innerHTML = '$' + f.precio.toLocaleString('es-MX') + ' <small>MXN</small>';
+    d.querySelector('.fechas').textContent = f.texto;
+    box.appendChild(d);
+  });
+
+  var evento = new Date('2027-04-17T10:00:00-06:00');
+  function tick() {
+    var ms = Math.max(0, evento - new Date());
+    document.getElementById('cDias').textContent = Math.floor(ms / 864e5);
+    document.getElementById('cHoras').textContent = Math.floor(ms / 36e5) % 24;
+    document.getElementById('cMin').textContent = Math.floor(ms / 6e4) % 60;
+  }
+  tick(); setInterval(tick, 30000);
+
+  document.getElementById('demo').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('demoMsg').textContent = 'En la versión publicada aquí sigues al pago y al comprobante.';
+  });
+
+  // Brasas que suben sobre el arte del póster
+  var cv = document.getElementById('brasas');
+  if (!cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = cv.getContext('2d'), P = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); window.addEventListener('resize', size);
+  function nueva() { return { x: Math.random() * W, y: H * (0.55 + Math.random() * 0.5), r: 0.6 + Math.random() * 1.8, v: 0.3 + Math.random() * 0.9, a: 0.4 + Math.random() * 0.6, o: Math.random() * 6.28 }; }
+  for (var i = 0; i < 55; i++) P.push(nueva());
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    P.forEach(function (p, i) {
+      p.y -= p.v; p.o += 0.03; p.x += Math.sin(p.o) * 0.4; p.a -= 0.0025;
+      if (p.a <= 0 || p.y < 0) P[i] = nueva();
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28);
+      ctx.fillStyle = 'rgba(255,' + (120 + Math.floor(p.r * 40)) + ',40,' + Math.max(0, p.a) + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
