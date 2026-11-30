@@ -1,0 +1,25 @@
+# Master Sensual Flow 2027 · notas para Claude
+
+Quien trabaja aquí es Paola, organizadora del evento. Está aprendiendo a usar Claude Code y no programa. Háblale en español, explica en palabras simples qué cambiaste y por qué, y antes de cambios grandes cuéntale el plan en 2 o 3 líneas.
+
+## El evento
+- Master Sensual Flow, tercera edición. Bachata, centrado en la técnica del baile social.
+- 17 y 18 de abril de 2027. El 16 sería solo una pre party tentativa con otro social (el póster dice "ABRIL 16-18" por eso, pero la página dice 17 y 18).
+- Sede: Centro Social y Cultural Ícaro, C. Amado Nervo 53, Col. Agricultura, Ciudad de México. Explanada grande y piso de arriba abierto. No se permite alcohol.
+- Incluye clases, masterclass, Jack and Jill (pasa a Geneva World Bachata Cup), Jam Sessions (con Bachata Social Congress Colombia) y dos noches de social.
+- Full Pass por fases: Lanzamiento $1,800 (30 nov al 31 dic 2026), Preventa $2,100 (1 ene al 28 feb 2027), Última fase $2,400 (1 mar al 10 abr 2027). La venta cierra el 10 de abril.
+- Pago solo por transferencia SPEI, sin comisiones. El boleto con QR llega por correo cuando se valida el pago.
+- La inscripción al Jack and Jill es aparte, con su propio pago, y solo para quien tiene Full Pass.
+- Instagram: @masterssensualflow (con doble s).
+
+## Identidad visual 2027
+- Fuego rojo/naranja sobre fondo casi negro. Logo con flama. Lema "Cuerpo · Mente · Alma". "MSF Tercera edición".
+- NO usar el morado de la edición 2026.
+- Tipografías: Oswald (títulos) y Montserrat (texto), desde Google Fonts.
+- Los colores están como variables al inicio del `<style>` de `index.html` (`--carbon`, `--brasa`, `--fuego`, `--llama`, etc.).
+
+## Reglas técnicas
+- Es una página estática: un solo `index.html` con CSS y JavaScript adentro, e imágenes en `img/`. No hace falta instalar nada.
+- Debe verse bien en celular (la mayoría de la gente entra desde Instagram).
+- El formulario de la sección "Registro" es de muestra. El registro real vive en la app de Google Apps Script de la boletera; cuando esté publicada, se enlaza o incrusta aquí.
+- Nunca pongas datos privados en este repositorio (CLABE, correos de asistentes, PIN de staff): el repositorio es público.
