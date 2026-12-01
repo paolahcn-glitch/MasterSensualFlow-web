@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manual del competidor · Jack and Jill MSF 2027</title>
+<meta name="description" content="Categorías, horarios, jueceo, dinámica y reglamento del Jack and Jill de Master Sensual Flow 2027.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* Manual del asistente: portada en fuego, índice pegajoso y capítulos numerados que bajan como brasas.
+   Lo marcado con la clase "pendiente" es información que aún falta: búscala con "Por confirmar". */
+:root {
+  color-scheme: dark;
+  --carbon: #0d0503;
+  --brasa: #1a0905;
+  --ceniza: #3a1a0e;
+  --fuego: #ff6a13;
+  --llama: #ffb347;
+  --hueso: #fff1e6;
+  --humo: #cfa38b;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--carbon); color: var(--hueso); font: 400 16px/1.6 var(--texto); }
+a { color: var(--llama); }
+.envoltura { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* PORTADA */
+.portada { position: relative; overflow: hidden; text-align: center; }
+.portada img { display: block; width: 100%; max-width: 680px; margin: 0 auto; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.portada canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.portada-texto { position: relative; margin-top: -4px; padding-bottom: 40px; display: grid; gap: 10px; justify-items: center; }
+.sello { font-family: var(--display); font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--llama); border: 1px solid var(--ceniza); border-radius: 999px; padding: 4px 14px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 9vw, 76px); line-height: .95; text-transform: uppercase; margin: 6px 0 0; text-wrap: balance; }
+.sub { color: var(--humo); font-weight: 500; margin: 0; }
+
+/* ÍNDICE */
+.indice { position: sticky; top: 0; z-index: 5; background: rgba(13,5,3,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-block: 1px solid var(--ceniza); }
+.indice ol { list-style: none; margin: 0 auto; padding: 10px 16px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; max-width: 880px; }
+.indice ol::-webkit-scrollbar { display: none; }
+.indice a { display: block; white-space: nowrap; text-decoration: none; color: var(--humo); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--ceniza); }
+.indice a:hover, .indice a:focus-visible { color: var(--hueso); border-color: var(--fuego); outline: none; }
+
+/* CAPÍTULOS */
+section { padding-block: 56px; border-bottom: 1px solid var(--ceniza); }
+.num { font-family: var(--display); font-size: 14px; letter-spacing: .25em; color: var(--fuego); margin: 0 0 6px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 6vw, 48px); line-height: 1.02; text-transform: uppercase; margin: 0 0 14px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 22px; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; }
+p { margin: 0 0 12px; }
+.lead { color: var(--humo); font-size: 17px; max-width: 62ch; }
+.pendiente { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--llama); border: 1px dashed var(--llama); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 22px; }
+.tarjeta { background: var(--brasa); border: 1px solid var(--ceniza); border-radius: 16px; padding: 20px; min-width: 0; }
+.tarjeta p { color: var(--humo); font-size: 15px; margin: 0; }
+.tarjeta .icono { font-size: 26px; line-height: 1; margin-bottom: 10px; }
+
+/* INCLUYE / CHECKLIST */
+.lista { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.lista li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.lista li::before { content: ""; width: 18px; height: 18px; margin-top: 4px; border-radius: 6px; border: 2px solid var(--fuego); }
+.lista.check li::before { content: "✓"; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #1a0600; background: var(--fuego); }
+
+/* HORARIOS */
+.dias { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
+.dias button { font: 600 15px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--humo); background: var(--brasa); border: 1px solid var(--ceniza); padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+.dias button[aria-selected="true"] { background: var(--fuego); border-color: var(--fuego); color: #1a0600; }
+.dias button:focus-visible { outline: 2px solid var(--hueso); outline-offset: 2px; }
+.agenda { display: grid; gap: 2px; background: var(--ceniza); border: 1px solid var(--ceniza); border-radius: 16px; overflow: hidden; }
+.bloque { display: grid; grid-template-columns: 92px 1fr; background: var(--brasa); }
+.hora { font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--llama); padding: 16px 0 16px 16px; font-variant-numeric: tabular-nums; }
+.que { padding: 16px 16px 16px 0; min-width: 0; }
+.que b { display: block; font-size: 16px; }
+.que span { color: var(--humo); font-size: 14px; }
+.salas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.sala { border: 1px solid var(--ceniza); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.sala small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fuego); font-weight: 700; }
+.bloque.destacado { background: linear-gradient(90deg, rgba(255,106,19,.16), rgba(255,106,19,0) 70%), var(--brasa); }
+.bloque.pausa .que b { color: var(--humo); font-weight: 500; }
+.dia[hidden] { display: none; }
+.nota { color: var(--humo); font-size: 14px; margin-top: 14px; }
+
+/* DRESS CODE */
+.paleta { display: flex; gap: 6px; margin: 12px 0; }
+.paleta i { width: 34px; height: 34px; border-radius: 50%; border: 2px dashed var(--ceniza); }
+
+/* DATOS DE SEDE */
+.dato { padding: 14px 0; border-bottom: 1px solid var(--ceniza); display: grid; gap: 2px; }
+.dato span { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--humo); }
+.dato b { font-size: 17px; font-weight: 600; }
+.boton { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; background: var(--fuego); color: #1a0600; font: 700 16px var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 0; cursor: pointer; }
+.boton:hover, .boton:focus-visible { background: var(--llama); outline: none; }
+.boton.sec { background: transparent; color: var(--hueso); border: 1px solid var(--ceniza); }
+
+/* HOSPEDAJE */
+.hotel .precio { font-family: var(--display); font-size: 28px; font-weight: 700; color: var(--hueso); line-height: 1.1; margin: 8px 0; }
+.consejo { margin-top: 22px; padding: 18px 20px; border-radius: 16px; background: linear-gradient(100deg, rgba(255,106,19,.18), rgba(255,106,19,0) 70%), var(--brasa); border: 1px solid #5a2a14; }
+.consejo p { margin: 0; }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--ceniza); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--display); color: var(--fuego); font-size: 24px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+summary:focus-visible { outline: 2px solid var(--fuego); outline-offset: 4px; }
+details p { color: var(--humo); margin: 10px 0 0; max-width: 64ch; }
+
+/* PIE */
+footer { text-align: center; padding-block: 0 48px; }
+footer img { display: block; width: 100%; max-width: 640px; margin: 0 auto; -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%); }
+.ig { font-family: var(--display); font-size: 22px; letter-spacing: .06em; color: var(--hueso); text-decoration: none; }
+footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
+
+@media (max-width: 520px) {
+  .bloque { grid-template-columns: 70px 1fr; }
+  .hora { font-size: 16px; padding-left: 12px; }
+  .salas { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .portada canvas { display: none; } }
+
+/* IMPRIMIR / GUARDAR COMO PDF: todos los días visibles y sin botones */
+@media print {
+  body { background: #fff; color: #1a0905; }
+  .indice, .portada canvas, .dias, .no-imprimir { display: none !important; }
+  .dia[hidden] { display: block !important; }
+  .dia + .dia { margin-top: 18px; }
+  section { break-inside: avoid-page; padding-block: 24px; }
+  .tarjeta, .agenda, .bloque, .consejo { background: #fff !important; }
+  .lead, .tarjeta p, .que span, .nota, .dato span, details p { color: #5a3a2a; }
+  details > *:not(summary) { display: block; }
+}
+
+/* JACK AND JILL */
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 22px; }
+.cat { border-radius: 18px; padding: 24px 22px; border: 1px solid var(--ceniza); background: var(--brasa); min-width: 0; }
+.cat.flames { border-color: var(--fuego); background: linear-gradient(160deg, rgba(255,106,19,.22), rgba(255,106,19,0) 60%), var(--brasa); }
+.cat .tipo { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--llama); }
+.cat h3 { font-size: 40px; margin: 4px 0 10px; line-height: 1; }
+.cat ul { margin: 0; padding-left: 18px; color: var(--humo); font-size: 15px; display: grid; gap: 6px; }
+.rubros { display: grid; gap: 14px; margin-top: 22px; }
+.rubro { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: baseline; }
+.rubro b { font-family: var(--display); font-size: 20px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.rubro .pct { font-family: var(--display); font-size: 24px; font-weight: 700; color: var(--fuego); font-variant-numeric: tabular-nums; }
+.rubro .barra { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: var(--ceniza); overflow: hidden; }
+.rubro .barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--fuego), var(--llama)); border-radius: 99px; }
+.rubro p { grid-column: 1 / -1; color: var(--humo); font-size: 14px; margin: 0; }
+.rondas { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 0; counter-reset: r; }
+.rondas li { counter-increment: r; display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--ceniza); }
+.rondas li::before { content: counter(r); font-family: var(--display); font-weight: 700; font-size: 22px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--fuego); color: var(--llama); background: var(--brasa); }
+.rondas b { display: block; }
+.rondas span { color: var(--humo); font-size: 14px; }
+.podio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; align-items: end; }
+.lugar { background: var(--brasa); border: 1px solid var(--ceniza); border-radius: 16px 16px 6px 6px; padding: 16px 12px; text-align: center; min-width: 0; }
+.lugar.uno { order: 2; padding-top: 34px; border-color: var(--fuego); }
+.lugar.dos { order: 1; padding-top: 22px; }
+.lugar.tres { order: 3; }
+.lugar .n { font-family: var(--display); font-size: 38px; font-weight: 700; line-height: 1; color: var(--llama); }
+.lugar p { font-size: 13px; color: var(--humo); margin: 6px 0 0; }
+@media (max-width: 520px) { .podio { grid-template-columns: 1fr; } .lugar.uno, .lugar.dos, .lugar.tres { order: 0; padding-top: 16px; } }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <img src="../img/hero.jpg" alt="Masters Sensual Flow · Cuerpo, Mente, Alma · Tercera edición">
+  <canvas id="brasas" aria-hidden="true"></canvas>
+  <div class="portada-texto envoltura">
+    <span class="sello">Jack and Jill · 2027</span>
+    <h1>Manual del competidor</h1>
+    <p class="sub">17 y 18 de abril de 2027 · Centro Social y Cultural Ícaro · CDMX</p>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Contenido del manual">
+  <ol>
+    <li><a href="#bienvenida">Bienvenida</a></li>
+    <li><a href="#categorias">Categorías</a></li>
+    <li><a href="#cronograma">Cronograma</a></li>
+    <li><a href="#dresscode">Dress code</a></li>
+    <li><a href="#jueceo">Jueceo</a></li>
+    <li><a href="#dinamica">Dinámica</a></li>
+    <li><a href="#reglamento">Reglamento</a></li>
+    <li><a href="#premios">Premios</a></li>
+  </ol>
+</nav>
+
+<main>
+  <!-- 01 BIENVENIDA -->
+  <section id="bienvenida">
+    <div class="envoltura">
+      <p class="num">01</p>
+      <h2>Bienvenida a la pista</h2>
+      <p class="lead">Si este manual llegó a ti es porque estás inscrito o inscrita en el Jack and Jill de Master Sensual Flow. Aquí está todo lo que necesitas para competir tranquilo: horarios, cómo te van a calificar y cómo funciona cada ronda. Léelo con atención.</p>
+      <p class="lead">En un Jack and Jill no traes pareja ni coreografía: te toca pareja y canción al azar. Lo que se premia es tu baile social: conexión, escucha y musicalidad.</p>
+    </div>
+  </section>
+
+  <!-- 02 CATEGORÍAS -->
+  <section id="categorias">
+    <div class="envoltura">
+      <p class="num">02</p>
+      <h2>Dos categorías</h2>
+      <div class="cats">
+        <div class="cat">
+          <span class="tipo">Principiantes</span>
+          <h3>Roots</h3>
+          <ul>
+            <li>Para quienes empiezan a competir.</li>
+            <li>Organiza y juzga Master Sensual Flow.</li>
+            <li>Inscripción y pago con Masters.</li>
+            <li>Todo se decide el sábado 17.</li>
+            <li>Jueces: <span class="pendiente">Por confirmar</span></li>
+          </ul>
+        </div>
+        <div class="cat flames">
+          <span class="tipo">Abierta · Eliminatoria Geneva</span>
+          <h3>Flames</h3>
+          <ul>
+            <li>Categoría abierta para todos los niveles.</li>
+            <li>Eliminatoria oficial de la Geneva World Bachata Cup.</li>
+            <li>El 1er lugar leader y el 1er lugar follower pasan directo a la final en Ginebra.</li>
+            <li>Inscripción, pago, selección por video y jueceo los maneja Geneva.</li>
+            <li>Preliminares el sábado 17, final el domingo 18.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="nota">En las dos categorías necesitas tener tu Full Pass de Master Sensual Flow.</p>
+    </div>
+  </section>
+
+  <!-- 03 CRONOGRAMA -->
+  <section id="cronograma">
+    <div class="envoltura">
+      <p class="num">03</p>
+      <h2>Cronograma</h2>
+      <div class="agenda">
+        <div class="bloque destacado"><div class="hora">—</div><div class="que"><b>Masterclass exclusiva para competidores</b><span>Criterios y dinámica de la competencia explicados por los jueces. Fecha, hora y lugar <span class="pendiente">Por confirmar</span></span></div></div>
+        <div class="bloque"><div class="hora">Sáb 17:30</div><div class="que"><b>Registro y entrega de números</b><span>Explanada · Confirma tu asistencia con el staff <span class="pendiente">Hora por confirmar</span></span></div></div>
+        <div class="bloque destacado"><div class="hora">Sáb 18:15</div><div class="que"><b>Roots: competencia completa</b><span>Explanada · Rondas y final</span></div></div>
+        <div class="bloque destacado"><div class="hora">Sáb</div><div class="que"><b>Flames: preliminares</b><span>Explanada · Después de Roots, hasta las 20:30</span></div></div>
+        <div class="bloque destacado"><div class="hora">Dom 21:05</div><div class="que"><b>Flames: final</b><span>Explanada · Durante el social de cierre, con entrega del pase a Ginebra</span></div></div>
+      </div>
+      <p class="nota">Llega con tiempo. Si no estás cuando te llaman a pista puedes quedar fuera.</p>
+    </div>
+  </section>
+
+  <!-- 04 DRESS CODE -->
+  <section id="dresscode">
+    <div class="envoltura">
+      <p class="num">04</p>
+      <h2>Dress code</h2>
+      <p class="lead">Es obligatorio respetar la paleta de cada día. Eliges libremente tus prendas y accesorios dentro de esos tonos.</p>
+      <div class="rejilla">
+        <div class="tarjeta"><h3>Masterclass</h3><div class="paleta" aria-hidden="true"><i></i><i></i><i></i></div><p>Paleta <span class="pendiente">Por confirmar</span></p></div>
+        <div class="tarjeta"><h3>Competencia</h3><div class="paleta" aria-hidden="true"><i></i><i></i><i></i></div><p>Paleta <span class="pendiente">Por confirmar</span></p></div>
+        <div class="tarjeta"><h3>Calzado</h3><p>Zapato de baile cómodo. Tacón opcional para follows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 JUECEO -->
+  <section id="jueceo">
+    <div class="envoltura">
+      <p class="num">05</p>
+      <h2>Cómo te califican</h2>
+      <p class="lead">Un panel de jueces evalúa la calidad integral de tu baile en pareja. Cada rubro tiene un peso en la calificación final. <span class="pendiente">Porcentajes 2026, confirmar</span></p>
+      <div class="rubros">
+        <div class="rubro"><b>Conexión</b><span class="pct">25%</span><div class="barra"><i style="width:100%"></i></div><p>Comunicación física y emocional. Que se sienta un diálogo, no una imposición.</p></div>
+        <div class="rubro"><b>Adaptabilidad</b><span class="pct">20%</span><div class="barra"><i style="width:80%"></i></div><p>Responder a tu pareja y a lo inesperado. Resolver errores sin romper el baile.</p></div>
+        <div class="rubro"><b>Musicalidad</b><span class="pct">20%</span><div class="barra"><i style="width:80%"></i></div><p>Frases, acentos e instrumentos. Hacer visible la música con el cuerpo.</p></div>
+        <div class="rubro"><b>Timing</b><span class="pct">15%</span><div class="barra"><i style="width:60%"></i></div><p>Ritmo constante, acentos precisos y uso intencional de pausas.</p></div>
+        <div class="rubro"><b>Interpretación</b><span class="pct">10%</span><div class="barra"><i style="width:40%"></i></div><p>Proyección y expresión auténtica, sin sobreactuar.</p></div>
+        <div class="rubro"><b>Originalidad</b><span class="pct">10%</span><div class="barra"><i style="width:40%"></i></div><p>Tu propuesta personal dentro del estilo, con técnica y conexión.</p></div>
+      </div>
+      <div class="consejo"><p><b>Calidad sobre cantidad.</b> Se premia la claridad sobre la complejidad, la intención sobre lo automático y la conexión real sobre la coreografía forzada. Meter más figuras no suma puntos.</p></div>
+    </div>
+  </section>
+
+  <!-- 06 DINÁMICA -->
+  <section id="dinamica">
+    <div class="envoltura">
+      <p class="num">06</p>
+      <h2>Dinámica de rondas</h2>
+      <p class="lead">El número de rondas depende de cuántas personas se inscriban. Así funcionó en 2026. <span class="pendiente">Ajustar a 2027</span></p>
+      <ol class="rondas">
+        <li><div><b>Rondas clasificatorias</b><span>Bailan varias parejas a la vez. Rotas de pareja a la mitad de cada canción y en cada ronda se van eliminando parejas.</span></div></li>
+        <li><div><b>Semifinal</b><span>Los finalistas bailan una canción con cada juez: follows con jueces y leads con juezas.</span></div></li>
+        <li><div><b>Final</b><span>Batallas entre follows y leads con intercambio de pareja para definir a los campeones.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 07 REGLAMENTO -->
+  <section id="reglamento">
+    <div class="envoltura">
+      <p class="num">07</p>
+      <h2>Reglamento</h2>
+      <div class="rejilla">
+        <div class="tarjeta"><h3>Puntualidad</h3><p>Preséntate cuando te llamen a pista. Si no estás, puedes quedar descalificado.</p></div>
+        <div class="tarjeta"><h3>Conducta</h3><p>Actitud deportiva y respeto con competidores, jueces, staff y público.</p></div>
+        <div class="tarjeta"><h3>Tu imagen</h3><p>Al competir autorizas el uso de fotos y video del evento para difusión.</p></div>
+        <div class="tarjeta"><h3>Veredicto</h3><p>Las decisiones del panel de jueces son finales e inapelables.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 PREMIOS -->
+  <section id="premios">
+    <div class="envoltura">
+      <p class="num">08</p>
+      <h2>Premios</h2>
+      <p class="lead">Se premian los primeros 3 lugares de leads y follows en cada categoría. <span class="pendiente">Premios 2027 por confirmar</span></p>
+      <div class="podio">
+        <div class="lugar dos"><div class="n">2°</div><p>Medalla y reconocimiento</p></div>
+        <div class="lugar uno"><div class="n">1°</div><p>Trofeo, medalla, reconocimiento y premios de patrocinadores. En Flames, pase directo a la final en Ginebra.</p></div>
+        <div class="lugar tres"><div class="n">3°</div><p>Medalla y reconocimiento</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="../img/2027.jpg" alt="2027">
+  <div class="envoltura">
+    <a class="ig" href="https://instagram.com/masterssensualflow" target="_blank" rel="noopener">@masterssensualflow</a>
+    <p>¿Dudas sobre la competencia? Escríbenos por Instagram · <a href="../manual/">Manual del asistente</a></p>
+    <button class="boton sec no-imprimir" type="button" onclick="window.print()">Guardar como PDF</button>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  // Pestañas de días: el día del evento se abre solo el domingo
+  var tabs = document.querySelectorAll('.dias button');
+  function abrir(btn) {
+    tabs.forEach(function (t) {
+      var sel = t === btn;
+      t.setAttribute('aria-selected', sel);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !sel;
+    });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { abrir(t); }); });
+  if (new Date().toISOString().slice(0, 10) === '2027-04-18') abrir(tabs[1]);
+
+  // Brasas sobre la portada
+  var cv = document.getElementById('brasas');
+  if (!cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = cv.getContext('2d'), P = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); window.addEventListener('resize', size);
+  function nueva() { return { x: Math.random() * W, y: H * (0.55 + Math.random() * 0.5), r: 0.6 + Math.random() * 1.8, v: 0.3 + Math.random() * 0.9, a: 0.4 + Math.random() * 0.6, o: Math.random() * 6.28 }; }
+  for (var i = 0; i < 45; i++) P.push(nueva());
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    P.forEach(function (p, i) {
+      p.y -= p.v; p.o += 0.03; p.x += Math.sin(p.o) * 0.4; p.a -= 0.0025;
+      if (p.a <= 0 || p.y < 0) P[i] = nueva();
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28);
+      ctx.fillStyle = 'rgba(255,' + (120 + Math.floor(p.r * 40)) + ',40,' + Math.max(0, p.a) + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
