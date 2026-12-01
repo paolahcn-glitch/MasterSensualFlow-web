@@ -2,6 +2,10 @@
 
 Quien trabaja aquí es Paola, organizadora del evento. Está aprendiendo a usar Claude Code y no programa. Háblale en español, explica en palabras simples qué cambiaste y por qué, y antes de cambios grandes cuéntale el plan en 2 o 3 líneas.
 
+## Lenguaje incluyente
+- Todo texto (página, manuales, correos) va en lenguaje incluyente: formas neutras o desdobladas, como "todas las personas invitadas", "competidoras y competidores", "quienes compiten".
+- Nada de "niñe", "todes", "x" ni "@".
+
 ## El evento
 - Master Sensual Flow, tercera edición. Bachata, centrado en la técnica del baile social.
 - 17 y 18 de abril de 2027. El 16 sería solo una pre party tentativa con otro social (el póster dice "ABRIL 16-18" por eso, pero la página dice 17 y 18).
