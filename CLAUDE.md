@@ -7,7 +7,7 @@ Quien trabaja aquí es Paola, organizadora del evento. Está aprendiendo a usar 
 - 17 y 18 de abril de 2027. El 16 sería solo una pre party tentativa con otro social (el póster dice "ABRIL 16-18" por eso, pero la página dice 17 y 18).
 - Sede: Centro Social y Cultural Ícaro, C. Amado Nervo 53, Col. Agricultura, Ciudad de México. Explanada grande y piso de arriba abierto. No se permite alcohol.
 - Incluye clases, masterclass, Jack and Jill (pasa a Geneva World Bachata Cup), Jam Sessions (con Bachata Social Congress Colombia) y dos noches de social.
-- Full Pass por fases: Lanzamiento $1,800 (30 nov al 31 dic 2026), Preventa $2,100 (1 ene al 28 feb 2027), Última fase $2,400 (1 mar al 10 abr 2027). La venta cierra el 10 de abril.
+- Full Pass por fases: Lanzamiento $1,850 (30 nov al 31 dic 2026), Preventa $2,100 (1 ene al 28 feb 2027), Última fase $2,400 (1 mar al 10 abr 2027). La venta cierra el 10 de abril.
 - Pago solo por transferencia SPEI, sin comisiones. El boleto con QR llega por correo cuando se valida el pago.
 - La inscripción al Jack and Jill es aparte, con su propio pago, y solo para quien tiene Full Pass.
 - Instagram: @masterssensualflow (con doble s).
