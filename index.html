@@ -264,7 +264,7 @@ footer .frase { margin: 22px auto 0; max-width: 34ch; font: 800 italic 11px/1.4 
 .entrada canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .entrada .toca { position: absolute; left: 0; right: 0; bottom: max(36px, calc(env(safe-area-inset-bottom) + 24px)); text-align: center; font: 600 12px var(--texto); letter-spacing: .5em; margin-right: -.5em; text-transform: uppercase; color: var(--oro); animation: respira 2.4s ease-in-out infinite; transition: opacity .3s; pointer-events: none; }
 .entrada:focus-visible .toca { color: var(--hueso); }
-.entrada.ardiendo .toca { opacity: 0; }
+.entrada.ardiendo .toca { opacity: 0; animation: none; }
 .entrada.sin-gl.ardiendo { animation: cierra 1.4s cubic-bezier(.6,0,.4,1) forwards; }
 @keyframes respira { 50% { opacity: .35; } }
 @keyframes cierra { from { clip-path: circle(80% at 50% 50%); } to { clip-path: circle(0% at 50% 50%); } }
@@ -724,53 +724,65 @@ var GALERIA = [];
   if (!caja) return;
   var lienzo = document.getElementById('entradaFuego');
   var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var poster = new Image(), listos = 0, comp = document.createElement('canvas');
+  var poster = new Image(), comp = document.createElement('canvas');
   var dpr = Math.min(1.5, window.devicePixelRatio || 1), W = 0, H = 0; /* 1.5 basta y cuida la batería */
 
-  /* 1. Arma la imagen: póster arriba, "2027" abajo y el mismo fuego difuminado de fondo */
+  /* El video de fuego: vertical para celular, horizontal para compu */
+  var video = document.createElement('video');
+  video.muted = true; video.loop = true; video.playsInline = true; video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
+  video.preload = 'auto';
+  var ext = video.canPlayType('video/mp4; codecs="avc1.42E01E"') ? '.mp4' : '.webm';
+  video.src = 'video/fuego-' + (window.innerHeight > window.innerWidth ? 'vertical' : 'horizontal') + ext;
+  var hayVideo = false;
+  video.addEventListener('playing', function () { hayVideo = true; });
+  if (!reducir) { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+
+  /* 1. Arma la imagen fija: fondo negro y el póster completo al centro */
+  var marco = { x: 0, y: 0, w: 1, h: 1 };
   function componer() {
     W = window.innerWidth; H = window.innerHeight;
     comp.width = Math.round(W * dpr); comp.height = Math.round(H * dpr);
     var c = comp.getContext('2d'), cw = comp.width, ch = comp.height;
     c.fillStyle = '#000'; c.fillRect(0, 0, cw, ch);
     var pw = poster.width, ph = poster.height;
-    /* fondo: el póster cubriendo la pantalla, muy difuminado */
-    var sc = Math.max(cw / pw, ch / ph);
-    c.save(); c.filter = 'blur(' + Math.round(28 * dpr) + 'px) brightness(.55)';
-    c.drawImage(poster, (cw - pw * sc) / 2, (ch - ph * sc) / 2, pw * sc, ph * sc);
-    c.restore();
-    /* frente: póster vertical completo, centrado */
-    var s2 = Math.min(cw / pw, (ch * 0.86) / ph), x = (cw - pw * s2) / 2, y = (ch - ph * s2) / 2 - ch * 0.03;
+    var s2 = Math.min(cw / pw, (ch * 0.84) / ph), x = (cw - pw * s2) / 2, y = (ch - ph * s2) / 2 - ch * 0.03;
     c.drawImage(poster, x, y, pw * s2, ph * s2);
-    /* orillas suaves para que se funda con el fondo */
+    /* orillas suaves para que el póster se funda con el negro */
     var g = c.createLinearGradient(0, y, 0, y + ph * s2);
-    g.addColorStop(0, 'rgba(0,0,0,.8)'); g.addColorStop(.05, 'rgba(0,0,0,0)'); g.addColorStop(.95, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.8)');
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.07, 'rgba(0,0,0,0)'); g.addColorStop(.93, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
     c.fillStyle = g; c.fillRect(x, y, pw * s2, ph * s2);
+    if (x > 1) {
+      var g2 = c.createLinearGradient(x, 0, x + pw * s2, 0);
+      g2.addColorStop(0, 'rgba(0,0,0,1)'); g2.addColorStop(.07, 'rgba(0,0,0,0)'); g2.addColorStop(.93, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,1)');
+      c.fillStyle = g2; c.fillRect(x, y, pw * s2, ph * s2);
+    }
+    marco = { x: x / cw, y: y / ch, w: pw * s2 / cw, h: ph * s2 / ch };
   }
 
-  /* 2. Fuego vivo y quemado con WebGL */
-  var gl = null, prog, tex, uT, uQ, uR, inicio = performance.now(), quema = -1, tQuema = 0, vivo = true;
+  /* 2. Fuego vivo (video encima del póster, modo "pantalla") y quemado con WebGL */
+  var gl = null, prog, tex, texV, uQ, uR, uV, uHV, uM, quema = -1, tQuema = 0, vivo = true;
   var VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
   var FS = [
-    'precision mediump float;varying vec2 v;uniform sampler2D img;uniform float t,q;uniform vec2 r;',
+    'precision mediump float;varying vec2 v;uniform sampler2D img,vid;uniform float q,hv;uniform vec2 r;uniform vec4 vr,mk;',
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}',
-    'float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}',
+    'float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}',
     'void main(){',
-    ' vec2 uv=v;vec3 b=texture2D(img,uv).rgb;',
-    ' float m=smoothstep(.12,.55,b.r-b.b*.8)*smoothstep(.15,.5,b.r);',          /* dónde hay fuego */
-    ' vec2 d=vec2(fb(uv*vec2(7.,4.)+vec2(0.,-t*1.3))-.5,fb(uv*vec2(5.,9.)+vec2(3.,-t*1.9))-.5);',
-    ' uv+=d*vec2(.010,.022)*m;',                                                   /* el aire caliente ondula */
-    ' vec3 c=texture2D(img,uv).rgb;',
-    ' c*=1.+(fb(uv*vec2(4.,6.)+vec2(0.,-t*2.4))-.5)*.55*m;',                       /* la llama parpadea */
+    ' vec3 c=texture2D(img,v).rgb;',
+    ' if(hv>.5){',
+    '  vec3 f=texture2D(vid,v*vr.xy+vr.zw).rgb;',
+    '  vec2 dentro=step(mk.xy,v)*step(v,mk.xy+mk.zw);',
+    '  float k=mix(1.,.7,dentro.x*dentro.y);',                 /* sobre el póster, un poco más suave */
+    '  c=1.-(1.-c)*(1.-f*k);',                                  /* modo pantalla: el negro del video no tapa */
+    ' }',
     ' float a=1.;',
     ' if(q>=0.){',
     '  vec2 o=(v-.5)*vec2(r.x/r.y,1.);float dd=length(o)/length(vec2(r.x/r.y,1.)*.5);',
-    '  float f=(1.-dd)*.72+fb(v*vec2(r.x/r.y,1.)*4.5)*.28;',                       /* de las orillas al centro */
+    '  float f=(1.-dd)*.8+fb(v*vec2(r.x/r.y,1.)*3.)*.2;',          /* de las orillas al centro */
     '  float e=f-q;',
     '  if(e<0.){a=0.;}',
-    '  else if(e<.025){float k=e/.025;c=mix(vec3(1.,.95,.75),vec3(1.,.42,.08),k);}',  /* borde encendido */
-    '  else if(e<.09){float k=(e-.025)/.065;c=mix(vec3(.55,.12,.02),c*.35,k)+vec3(.25,.06,0.)*(1.-k);}',  /* papel quemado */
+    '  else if(e<.012){c=mix(vec3(1.,.9,.6),vec3(1.,.45,.1),e/.012);}',            /* línea encendida */
+    '  else if(e<.05){float k=(e-.012)/.038;c=mix(vec3(.9,.25,.04),c,k*k);}',   /* brasa */
     ' }',
     ' gl_FragColor=vec4(c*a,a);',
     '}'].join('\n');
@@ -787,32 +799,49 @@ var GALERIA = [];
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    uT = gl.getUniformLocation(prog, 't'); uQ = gl.getUniformLocation(prog, 'q'); uR = gl.getUniformLocation(prog, 'r');
+    function nuevaTex(unidad) {
+      var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unidad); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+      return t;
+    }
+    tex = nuevaTex(0); texV = nuevaTex(1);
+    gl.uniform1i(gl.getUniformLocation(prog, 'img'), 0); gl.uniform1i(gl.getUniformLocation(prog, 'vid'), 1);
+    uQ = gl.getUniformLocation(prog, 'q'); uR = gl.getUniformLocation(prog, 'r');
+    uV = gl.getUniformLocation(prog, 'vr'); uHV = gl.getUniformLocation(prog, 'hv'); uM = gl.getUniformLocation(prog, 'mk');
     return true;
   }
   function subir() {
     lienzo.width = comp.width; lienzo.height = comp.height;
-    if (gl) { gl.viewport(0, 0, comp.width, comp.height); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, comp); }
+    if (gl) { gl.viewport(0, 0, comp.width, comp.height); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, comp); }
     else lienzo.getContext('2d').drawImage(comp, 0, 0);
   }
   function cuadro(ahora) {
     if (!vivo) return;
-    var t = (ahora - inicio) / 1000, q = -1;
+    var q = -1;
     if (quema >= 0) {
-      var k = Math.min(1, (ahora - tQuema) / 1700);
-      q = k * k * (3 - 2 * k) * 1.08 - 0.02;      /* arranca suave y acelera */
+      var k = Math.min(1, (ahora - tQuema) / 1900);
+      q = k * k * (3 - 2 * k) * 0.84 - 0.02;      /* arranca suave y acelera */
       if (k >= 1) { terminar(); return; }
     }
-    gl.uniform1f(uT, reducir ? 0 : t); gl.uniform1f(uQ, q); gl.uniform2f(uR, comp.width, comp.height);
+    var conVideo = hayVideo && video.readyState >= 2 && video.videoWidth;
+    if (conVideo) {
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texV);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video); } catch (e) { conVideo = false; }
+      /* el video cubre la pantalla completa sin deformarse */
+      var ra = (W / H) / (video.videoWidth / video.videoHeight), sx = ra > 1 ? 1 : ra, sy = ra > 1 ? 1 / ra : 1;
+      gl.uniform4f(uV, sx, sy, (1 - sx) / 2, (1 - sy) / 2);
+    }
+    gl.uniform1f(uHV, conVideo ? 1 : 0); gl.uniform1f(uQ, q); gl.uniform2f(uR, comp.width, comp.height);
+    gl.uniform4f(uM, marco.x, marco.y, marco.w, marco.h);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     requestAnimationFrame(cuadro);
   }
   function terminar() {
     vivo = false;
+    try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {}
     try { sessionStorage.setItem('msfEntrada', '1'); } catch (e) {}
     document.body.classList.remove('con-entrada');
     if (caja.parentNode) caja.parentNode.removeChild(caja);
@@ -829,7 +858,6 @@ var GALERIA = [];
   caja.focus({ preventScroll: true });
 
   function listo() {
-    if (++listos < 1) return;
     componer();
     if (!iniciarGL()) caja.classList.add('sin-gl');
     subir();
