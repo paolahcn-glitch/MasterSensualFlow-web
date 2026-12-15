@@ -173,23 +173,23 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 }
 
 /* ---------- ARTISTAS ---------- */
-.artistas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-bottom: 56px; }
-@media (min-width: 900px) { .artistas { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
-.artista { position: relative; aspect-ratio: 3 / 4; background: #000; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; overflow: hidden; border: 1px solid var(--linea); min-width: 0; }
-.artista .fondo { position: absolute; inset: 0; background-size: cover; background-position: center top; }
-.artista .fondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(0,0,0,.92)); }
-.artista .fondo:not(.foto) { background: url(img/flama.jpg) 50% 60% / cover; }
-.artista > :not(.fondo) { position: relative; }
-.artista .num { position: absolute; top: 12px; left: 14px; font: 800 11px var(--texto); letter-spacing: .2em; color: var(--oro); }
-.artista .origen { font: 800 10px var(--texto); letter-spacing: .16em; text-transform: uppercase; color: var(--ambar); }
-.artista h3 { font: 700 clamp(22px, 6vw, 32px)/.95 var(--display); text-transform: uppercase; margin: 6px 0; }
-.artista p { margin: 0; font-size: 12px; line-height: 1.4; color: #e9d9cf; }
-.artista .ig { margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--ambar); text-decoration: none; word-break: break-all; }
-.artista.oculto { background: radial-gradient(90% 70% at 50% 100%, rgba(179,23,10,.35), transparent 70%), #080101; justify-content: space-between; align-items: center; text-align: center; padding-top: 34px; }
-.artista.oculto .signo { font: 700 clamp(80px, 26vw, 170px)/1 var(--display); color: var(--rojo); animation: late 3.4s ease-in-out infinite; margin-top: auto; }
-.artista.oculto .sello { color: var(--humo); margin-top: auto; font-size: 9px; }
-@keyframes late { 50% { opacity: .45; } }
-@media (max-width: 520px) { .artista p { display: none; } }
+.artistas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-bottom: 56px; }
+.artista { position: relative; min-width: 0; }
+.artista.anunciada { grid-column: 1 / -1; }
+@media (min-width: 900px) { .artistas { grid-template-columns: repeat(4, 1fr); gap: 16px; } .artista.anunciada { grid-column: span 2; } .artista h3 { font-size: clamp(34px, 3.6vw, 52px); } }
+.artista .foto { position: relative; margin: 0; aspect-ratio: 910 / 840; overflow: hidden; background: #000; }
+.artista .foto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.artista .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(5,1,1,.85)); }
+.artista .num { position: absolute; top: 12px; left: 14px; z-index: 1; font: 800 11px var(--texto); letter-spacing: .2em; color: var(--hueso); }
+.artista h3 { position: relative; z-index: 2; margin: -.85em 0 0; padding-inline: 14px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(34px, 10.5vw, 58px); line-height: .92; letter-spacing: -.03em; text-transform: uppercase; color: var(--hueso); text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+.artista .bloque { margin: 12px 14px 0; }
+.artista .origen { font: 800 10px var(--texto); letter-spacing: .2em; text-transform: uppercase; color: var(--ambar); }
+.artista .bloque p { margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 500; font-size: 15.5px; line-height: 1.5; color: #fff3e8; }
+.artista .ig { font: 700 12px var(--texto); color: var(--ambar); text-decoration: none; word-break: break-all; }
+.artista.oculto { aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: 34px 10px 16px; border: 1px solid rgba(240,160,75,.3); background: radial-gradient(circle at 50% 50%, rgba(255,243,232,.14) 1.2px, transparent 1.6px) 0 0 / 11px 11px, radial-gradient(80% 60% at 50% 100%, rgba(179,23,10,.3), transparent 70%), #090606; }
+.artista.oculto .signo { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(70px, 22vw, 140px); line-height: 1; color: var(--hueso); animation: late 3.4s ease-in-out infinite; margin-top: auto; }
+.artista.oculto .rev { margin-top: auto; font: 800 10px var(--texto); letter-spacing: .22em; text-transform: uppercase; color: var(--ambar); }
+@keyframes late { 50% { opacity: .35; } }
 
 /* ---------- HORARIO ---------- */
 .pestanas { display: flex; gap: 10px; }
@@ -610,8 +610,8 @@ var FASES = [
 /* ARTISTAS: para revelar a alguien, agrega sus datos aquí.
    foto es opcional: sube la imagen a img/artistas/ y escribe su nombre, por ejemplo 'img/artistas/andres-yessica.jpg'. */
 var ARTISTAS = [
-  { nombre: 'Andrés y Yessica', origen: 'Colombia · España', texto: 'Dos veces campeones mundiales. Técnica limpia en todos los estilos.', ig: 'andresyyessica', foto: '' },
-  { nombre: 'David y Laura', origen: 'Bogotá, Colombia', texto: 'Creadores del Bachata Social Style y anfitriones de las Jam Sessions.', ig: 'davidylauradancers', foto: '' }
+  { nombre: 'Andrés y Yessica', origen: 'Colombia · España', texto: 'Multicampeones mundiales. Dominan todos los estilos: tradicional, moderna, fusión y bachazouk.', ig: 'andresyyessica', foto: 'img/artistas/andres-yessica.jpg' },
+  { nombre: 'David y Laura', origen: 'Bogotá, Colombia', texto: 'Creadores del Bachata Social Style. David es campeón 2026 de batallas de solista en el Geneva World Cup y ambos son múltiples campeones mundiales de Jack and Jill.', ig: 'davidylauradancers', foto: 'img/artistas/david-laura.jpg' }
 ];
 var TOTAL_ARTISTAS = 8; /* cuántas tarjetas mostrar en total (las que faltan salen "Por revelar") */
 
@@ -689,22 +689,24 @@ var GALERIA = [];
   /* ---- Artistas ---- */
   var lista = document.getElementById('listaArtistas');
   ARTISTAS.forEach(function (a, i) {
-    var c = el('article', 'artista');
-    var fondo = el('div', 'fondo' + (a.foto ? ' foto' : ''));
-    if (a.foto) fondo.style.backgroundImage = 'url("' + a.foto + '")';
-    c.appendChild(fondo);
-    c.appendChild(el('span', 'num', dos(i + 1)));
-    c.appendChild(el('div', 'origen', a.origen));
+    var c = el('article', 'artista anunciada');
+    var fig = el('figure', 'foto');
+    if (a.foto) { var im = document.createElement('img'); im.src = a.foto; im.alt = a.nombre; im.loading = 'lazy'; fig.appendChild(im); }
+    fig.appendChild(el('span', 'num', dos(i + 1)));
+    c.appendChild(fig);
     c.appendChild(el('h3', null, a.nombre));
-    if (a.texto) c.appendChild(el('p', null, a.texto));
-    if (a.ig) { var l = el('a', 'ig', '@' + a.ig + ' ↗'); l.href = 'https://instagram.com/' + a.ig; l.target = '_blank'; l.rel = 'noopener'; c.appendChild(l); }
+    var bl = el('div', 'bloque');
+    bl.appendChild(el('div', 'origen', a.origen));
+    if (a.texto) bl.appendChild(el('p', null, a.texto));
+    if (a.ig) { var l = el('a', 'ig', '@' + a.ig + ' ↗'); l.href = 'https://instagram.com/' + a.ig; l.target = '_blank'; l.rel = 'noopener'; bl.appendChild(l); }
+    c.appendChild(bl);
     lista.appendChild(c);
   });
   for (var i = ARTISTAS.length; i < TOTAL_ARTISTAS; i++) {
     var o = el('div', 'artista oculto'); o.setAttribute('aria-label', 'Artista por revelar');
     o.appendChild(el('span', 'num', dos(i + 1)));
     o.appendChild(el('div', 'signo', '?'));
-    o.appendChild(el('span', 'sello ovalo', 'Por revelar'));
+    o.appendChild(el('span', 'rev', 'Por revelar'));
     lista.appendChild(o);
   }
 
