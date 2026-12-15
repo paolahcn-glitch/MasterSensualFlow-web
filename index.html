@@ -207,9 +207,9 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 .aviso { padding-block: 16px 48px; color: var(--humo); font-size: 13px; }
 
 /* ---------- GINEBRA ---------- */
-#ginebra { background: #070101; overflow: hidden; }
-#semitono { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
-#ginebra::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(7,1,1,.82), rgba(7,1,1,.6) 30%, rgba(7,1,1,.35) 50%, rgba(7,1,1,.7) 72%, rgba(7,1,1,.85)); }
+#ginebra { background: #090909; overflow: hidden; }
+#semitono { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#ginebra::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 60% 22% at 50% 15%, rgba(5,2,2,.85), rgba(5,2,2,0)), linear-gradient(180deg, rgba(5,2,2,.6), rgba(5,2,2,.3) 35%, rgba(5,2,2,.15) 50%, rgba(5,2,2,.5) 72%, rgba(5,2,2,.7)); }
 #ginebra > .envoltura { position: relative; z-index: 2; }
 .cabeza.centrada { justify-items: center; text-align: center; }
 .cabeza.centrada .logo-jj { margin-inline: auto; }
@@ -223,7 +223,7 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 .categoria h3 { margin: 8px 0 10px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(40px, 12vw, 60px); line-height: .95; letter-spacing: -.03em; text-transform: uppercase; color: var(--hueso); }
 .categoria p { margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 500; font-size: 16px; line-height: 1.55; color: #fff3e8; }
 .categoria.destacada { border-color: var(--ambar); box-shadow: 0 0 40px rgba(200,64,26,.25); }
-.logo-wc { display: block; width: 120px; height: auto; margin: 18px 0 0; }
+.logo-wc { display: block; width: 130px; height: auto; margin: 20px auto 0; }
 .nota { color: var(--humo); font-size: 13px; padding-block: 22px 48px; margin: 0; }
 
 /* ---------- PASES ---------- */
@@ -1070,30 +1070,31 @@ var GALERIA = [];
   pinta(0);
 })();
 /* =====================================================================
-   FONDO SEMITONO de la sección Ginebra: ondas de fuego hechas de cuadritos
+   FONDO DE PUNTOS (blanco y negro) de la sección Ginebra.
+   Los puntos respiran solos y crecen alrededor del dedo o del cursor; al tocar sale una onda.
    ===================================================================== */
 (function () {
   var cv = document.getElementById('semitono');
   if (!cv) return;
-  var gl = cv.getContext('webgl', { antialias: false, alpha: false });
+  var gl = cv.getContext('webgl', { alpha: false });
   if (!gl) return;
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var FS = ['precision mediump float;uniform float t;uniform vec2 r;uniform float k;',
+  var FS = ['precision mediump float;uniform float t,k,d,tt;uniform vec2 r,m,o;',
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}',
-    'float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return s;}',
     'void main(){',
-    ' vec2 c=floor(gl_FragCoord.xy/k);vec2 l=fract(gl_FragCoord.xy/k)-.5;',      /* cada cuadrito */
-    ' vec2 p=(c*k)/max(340.,r.x*.42);float T=t*.05;',
-    ' vec2 q=vec2(fb(p+vec2(0.,T)),fb(p+vec2(5.2,1.3)-T));',
-    ' vec2 w=vec2(fb(p+3.*q+vec2(1.7,9.2)+T),fb(p+3.*q+vec2(8.3,2.8)-T*.8));',
-    ' float f=fb(p+3.5*w);',
-    ' float b=.5+.5*sin(f*26.+T*6.);',                                             /* listones que se doblan */
-    ' b=smoothstep(.35,.95,b);',
-    ' float lado=.5*mix(.15,.92,b);',
-    ' float dentro=step(max(abs(l.x),abs(l.y)),lado)*step(.08,b);',
-    ' vec3 col=mix(vec3(.5,.06,.03),vec3(.92,.42,.15),smoothstep(.5,1.,b));',     /* de rojo a ámbar */
-    ' gl_FragColor=vec4(mix(vec3(.027,.004,.004),col,dentro),1.);',
+    ' vec2 g=gl_FragCoord.xy/k;vec2 c=floor(g)+.5;vec2 l=(fract(g)-.5)*k;',
+    ' vec2 q=c*k/d;float T=t*.06;',
+    ' float base=n(q/260.+vec2(T,-T*.7))*.65+n(q/120.-vec2(T*.8,T*.3))*.35;',      /* respiración lenta */
+    ' base=smoothstep(.38,.72,base);',
+    ' float e=length(c*k-m)/d;',
+    ' float cerca=exp(-e*e/(170.*170.));',                                        /* alrededor del dedo o cursor */
+    ' float edad=t-tt;float eo=length(c*k-o)/d;',
+    ' float onda=exp(-pow((eo-edad*520.)/45.,2.))*exp(-edad*1.2)*step(0.,edad);',  /* onda al tocar */
+    ' float v=clamp(.04+base*.7+cerca*.95+onda*.8,0.,1.);',
+    ' float rad=.5*k*mix(.1,.88,v);',
+    ' float a=smoothstep(rad+.8,rad-.8,length(l));',
+    ' gl_FragColor=vec4(vec3(.035)+vec3(mix(.25,1.,v))*a,1.);',
     '}'].join('\n');
   function sh(tp, src) { var o = gl.createShader(tp); gl.shaderSource(o, src); gl.compileShader(o); return o; }
   var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
@@ -1101,16 +1102,33 @@ var GALERIA = [];
   gl.useProgram(pr);
   var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
   var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
-  var uT = gl.getUniformLocation(pr, 't'), uR = gl.getUniformLocation(pr, 'r'), uK = gl.getUniformLocation(pr, 'k');
-  function tam() { cv.width = Math.max(2, cv.clientWidth); cv.height = Math.max(2, cv.clientHeight); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uK, cv.width < 600 ? 5 : 7); }
+  function U(x) { return gl.getUniformLocation(pr, x); }
+  var uT = U('t'), uR = U('r'), uK = U('k'), uD = U('d'), uM = U('m'), uO = U('o'), uTT = U('tt');
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  function tam() {
+    cv.width = Math.max(2, Math.round(cv.clientWidth * dpr)); cv.height = Math.max(2, Math.round(cv.clientHeight * dpr));
+    gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uR, cv.width, cv.height);
+    gl.uniform1f(uK, (cv.clientWidth < 600 ? 13 : 16) * dpr); gl.uniform1f(uD, dpr);
+  }
   tam(); window.addEventListener('resize', tam);
-  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches, visible = false, t0 = performance.now();
-  function pinta(ahora) { gl.uniform1f(uT, 10 + (ahora - t0) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
-  pinta(t0);
-  if (quieto) return;
+  var t0 = performance.now(), seg = function () { return (performance.now() - t0) / 1000; };
+  var meta = { x: -9999, y: -9999 }, pos = { x: -9999, y: -9999 }, toque = -99;
+  var sec = document.getElementById('ginebra');
+  function aCanvas(e) { var rc = cv.getBoundingClientRect(); return { x: (e.clientX - rc.left) * dpr, y: (rc.bottom - e.clientY) * dpr }; }
+  sec.addEventListener('pointermove', function (e) { var q = aCanvas(e); meta.x = q.x; meta.y = q.y; if (pos.x < -999) { pos.x = q.x; pos.y = q.y; } });
+  sec.addEventListener('pointerleave', function () { meta.x = meta.y = -9999; pos.x = pos.y = -9999; });
+  sec.addEventListener('pointerdown', function (e) { var q = aCanvas(e); meta.x = pos.x = q.x; meta.y = pos.y = q.y; gl.uniform2f(uO, q.x, q.y); toque = seg(); });
+  gl.uniform2f(uO, -9999, -9999); gl.uniform1f(uTT, -99);
+  function pinta() {
+    if (meta.x > -999) { pos.x += (meta.x - pos.x) * .15; pos.y += (meta.y - pos.y) * .15; }
+    gl.uniform1f(uT, seg()); gl.uniform1f(uTT, toque); gl.uniform2f(uM, pos.x, pos.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  pinta();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var visible = false;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv); else visible = true;
-  var ult = 0;
-  (function loop(ahora) { requestAnimationFrame(loop); if (visible && !document.hidden && ahora - ult > 33) { ult = ahora; pinta(ahora); } })();
+  (function loop() { requestAnimationFrame(loop); if (visible && !document.hidden) pinta(); })();
 })();
 </script>
 </body>
