@@ -143,28 +143,33 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 
 /* ---------- CUERPO · MENTE · ALMA ---------- */
 .ritual { border-top: 1px solid var(--linea); }
-.pilar { display: grid; gap: 18px 32px; padding-block: 26px 34px; border-bottom: 1px solid var(--linea); }
-.pilar-texto { display: grid; gap: 8px; align-content: end; }
-.vision p { font-size: 17px; line-height: 1.65; max-width: 62ch; }
-.vision-cta { display: flex; justify-content: center; padding-block: 18px 70px; }
-.termica { position: relative; margin: 0; aspect-ratio: 4 / 5; max-height: 62vh; overflow: hidden; background: #000; border: 1px solid var(--linea); }
-.termica img { width: 100%; height: 100%; object-fit: cover; filter: url(#termico) contrast(1.15); transform: scale(1.04); transition: transform 1.6s ease; }
-.pilar.visto .termica img { transform: scale(1); }
-.termica .provisional { position: absolute; left: 12px; bottom: 10px; z-index: 1; font: 600 10px var(--texto); letter-spacing: .24em; text-transform: uppercase; color: rgba(255,243,232,.7); }
-.termica::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .28; mix-blend-mode: overlay;
+.ritual { display: grid; gap: 64px; padding-top: 10px; }
+.pilar { position: relative; display: grid; }
+.foto-fuego { position: relative; margin: 0 -16px; aspect-ratio: 4 / 5; max-height: 78vh; overflow: hidden; background: #000; }
+.foto-fuego img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.8s ease; }
+.pilar.visto .foto-fuego img { transform: scale(1); }
+.foto-fuego::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .3; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
-.pilar:last-child { border-bottom: 0; }
-.pilar .num { color: var(--oro); }
-.pilar h3 { margin: 0; font: 700 clamp(68px, 21vw, 170px)/.86 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px rgba(255,243,232,.55); }
-.pilar h3 span { opacity: 0; transition: opacity 1s ease; }
-.pilar h3 { position: relative; }
-.pilar h3 .lleno { position: absolute; inset: 0; -webkit-text-stroke: 0; }
-.pilar.visto h3 .lleno { opacity: 1; }
-.pilar .que { font-weight: 700; margin: 0; font-size: 17px; }
-.pilar ul { margin: 6px 0 0; padding: 0; list-style: none; color: var(--humo); font-size: 15px; display: grid; gap: 4px; }
-.pilar li { display: flex; gap: 10px; align-items: baseline; }
-.pilar li .estrella { color: var(--rojo); width: .7em; height: .7em; flex: none; }
-@media (min-width: 900px) { .pilar { grid-template-columns: 1fr 1.2fr; align-items: end; } .pilar:nth-child(2) .termica { order: 2; } .termica { max-height: 70vh; } }
+.foto-fuego .num { position: absolute; top: 16px; left: 18px; z-index: 1; font: 700 13px var(--texto); letter-spacing: .3em; color: var(--hueso); }
+.foto-fuego .vert { position: absolute; top: 18px; right: 14px; z-index: 1; color: rgba(255,243,232,.8); }
+.foto-fuego .provisional { position: absolute; left: 18px; top: 40px; z-index: 1; font: 600 10px var(--texto); letter-spacing: .24em; text-transform: uppercase; color: rgba(255,243,232,.6); }
+.palabra { position: relative; z-index: 2; margin: -.62em 0 0; font: 700 clamp(84px, 27vw, 230px)/.82 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: var(--hueso); text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+.bloque { position: relative; z-index: 1; margin: -16px 0 0 18px; padding: 34px 20px 22px; background: var(--rojo); color: #fff4ec; display: grid; gap: 10px; }
+.bloque .que { margin: 0; font-weight: 700; font-size: 17px; line-height: 1.45; }
+.bloque ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; color: rgba(255,244,236,.85); }
+.bloque li { display: flex; gap: 10px; align-items: baseline; }
+.bloque li .estrella { color: #1c0302; width: .7em; height: .7em; flex: none; }
+@media (min-width: 900px) {
+  .ritual { gap: 110px; }
+  .pilar { grid-template-columns: 1.1fr 1fr; align-items: end; }
+  .foto-fuego { margin: 0; grid-row: 1 / 3; }
+  .palabra { grid-column: 1 / 3; grid-row: 1; align-self: end; margin: 0 0 1.1em; }
+  .bloque { grid-column: 2; grid-row: 2; margin: 0 0 40px -60px; }
+  .pilar:nth-child(2) { grid-template-columns: 1fr 1.1fr; }
+  .pilar:nth-child(2) .foto-fuego { grid-column: 2; }
+  .pilar:nth-child(2) .palabra { text-align: right; }
+  .pilar:nth-child(2) .bloque { grid-column: 1; margin: 0 -60px 40px 0; }
+}
 
 /* ---------- ARTISTAS ---------- */
 .artistas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-bottom: 56px; }
@@ -307,7 +312,6 @@ body.con-entrada { overflow: hidden; }
   .entrada .toca { animation: none; }
   .cinta div, .artista.oculto .signo { animation: none; }
   .aparece { opacity: 1; transform: none; transition: none; }
-  .pilar h3 span { transition: none; }
   .pildora { animation: none; }
 }
 </style>
@@ -356,18 +360,8 @@ body.con-entrada { overflow: hidden; }
   </div>
 </header>
 
-<!-- VISIÓN: por qué Masters es un entrenamiento. Las fotos van en img/ritual/ (cuerpo.jpg, mente.jpg, alma.jpg)
-     y se pintan solas con el efecto térmico de fuego. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="termico" color-interpolation-filters="sRGB">
-    <feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/>
-    <feComponentTransfer>
-      <feFuncR type="table" tableValues="0 .18 .55 .86 .98 1"/>
-      <feFuncG type="table" tableValues="0 .01 .04 .25 .6 .93"/>
-      <feFuncB type="table" tableValues=".02 .02 .03 .04 .12 .62"/>
-    </feComponentTransfer>
-  </filter>
-</svg>
+<!-- VISIÓN: por qué Masters es un entrenamiento. Fotos en img/ritual/ (cuerpo.jpg, mente.jpg, alma.jpg),
+     ya tratadas con el contraluz de fuego (900x1125). -->
 <section id="ritual">
   <div class="envoltura pad">
     <div class="cabeza vision">
@@ -377,28 +371,37 @@ body.con-entrada { overflow: hidden; }
     </div>
     <div class="ritual">
       <article class="pilar aparece">
-        <figure class="termica"><img src="img/ritual/cuerpo.jpg" alt="" loading="lazy" width="800" height="1000"><figcaption class="provisional">Foto muy pronto</figcaption></figure>
-        <div class="pilar-texto">
-          <span class="num rotulo">01</span>
-          <h3>Cuerpo<span class="lleno texto-fuego" aria-hidden="true">Cuerpo</span></h3>
+        <figure class="foto-fuego">
+          <img src="img/ritual/cuerpo.jpg" alt="" loading="lazy" width="900" height="1125">
+          <span class="num">01</span><span class="vert vertical" aria-hidden="true">Técnica</span>
+          <figcaption class="provisional">Foto provisional</figcaption>
+        </figure>
+        <h3 class="palabra">Cuerpo</h3>
+        <div class="bloque">
           <p class="que">La técnica que sostiene tu baile. Clases para mejorar conexión, guía y respuesta.</p>
           <ul><li><span class="estrella"></span>Clases de técnica aplicada al social</li><li><span class="estrella"></span>Clases de menstyle</li></ul>
         </div>
       </article>
       <article class="pilar aparece">
-        <figure class="termica"><img src="img/ritual/mente.jpg" alt="" loading="lazy" width="800" height="1000"><figcaption class="provisional">Foto muy pronto</figcaption></figure>
-        <div class="pilar-texto">
-          <span class="num rotulo">02</span>
-          <h3>Mente<span class="lleno texto-fuego" aria-hidden="true">Mente</span></h3>
+        <figure class="foto-fuego">
+          <img src="img/ritual/mente.jpg" alt="" loading="lazy" width="900" height="1125">
+          <span class="num">02</span><span class="vert vertical" aria-hidden="true">Musicalidad</span>
+          <figcaption class="provisional">Foto provisional</figcaption>
+        </figure>
+        <h3 class="palabra">Mente</h3>
+        <div class="bloque">
           <p class="que">Conceptualizar y ordenar el conocimiento para darle estructura a tu baile y poder escuchar, entender y decidir de acuerdo con la música.</p>
           <ul><li><span class="estrella"></span>Masterclass de musicalidad</li><li><span class="estrella"></span>Improvisación en el Jack and Jill</li><li><span class="estrella"></span>Jam Sessions: batallas 1 a 1 de solistas</li></ul>
         </div>
       </article>
       <article class="pilar aparece">
-        <figure class="termica"><img src="img/ritual/alma.jpg" alt="" loading="lazy" width="800" height="1000"><figcaption class="provisional">Foto muy pronto</figcaption></figure>
-        <div class="pilar-texto">
-          <span class="num rotulo">03</span>
-          <h3>Alma<span class="lleno texto-fuego" aria-hidden="true">Alma</span></h3>
+        <figure class="foto-fuego">
+          <img src="img/ritual/alma.jpg" alt="" loading="lazy" width="900" height="1125">
+          <span class="num">03</span><span class="vert vertical" aria-hidden="true">Social</span>
+          <figcaption class="provisional">Foto provisional</figcaption>
+        </figure>
+        <h3 class="palabra">Alma</h3>
+        <div class="bloque">
           <p class="que">Donde todo se junta: la pista. Dos noches de social con artistas de México y del mundo, y una comunidad que entrena junta.</p>
           <ul><li><span class="estrella"></span>Dos noches de social</li><li><span class="estrella"></span>Artistas de México y del mundo</li><li><span class="estrella"></span>Una comunidad que entrena junta</li></ul>
         </div>
