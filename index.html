@@ -724,7 +724,7 @@ var GALERIA = [];
   if (!caja) return;
   var lienzo = document.getElementById('entradaFuego');
   var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var poster = new Image(), anio = new Image(), listos = 0, comp = document.createElement('canvas');
+  var poster = new Image(), listos = 0, comp = document.createElement('canvas');
   var dpr = Math.min(1.5, window.devicePixelRatio || 1), W = 0, H = 0; /* 1.5 basta y cuida la batería */
 
   /* 1. Arma la imagen: póster arriba, "2027" abajo y el mismo fuego difuminado de fondo */
@@ -733,26 +733,19 @@ var GALERIA = [];
     comp.width = Math.round(W * dpr); comp.height = Math.round(H * dpr);
     var c = comp.getContext('2d'), cw = comp.width, ch = comp.height;
     c.fillStyle = '#000'; c.fillRect(0, 0, cw, ch);
-    var pw = poster.width, ph = poster.height, ah = anio.height * pw / anio.width, th = ph + ah;
+    var pw = poster.width, ph = poster.height;
     /* fondo: el póster cubriendo la pantalla, muy difuminado */
-    var sc = Math.max(cw / pw, ch / th);
+    var sc = Math.max(cw / pw, ch / ph);
     c.save(); c.filter = 'blur(' + Math.round(28 * dpr) + 'px) brightness(.55)';
-    c.drawImage(poster, (cw - pw * sc) / 2, (ch - th * sc) / 2, pw * sc, ph * sc);
-    c.drawImage(anio, (cw - pw * sc) / 2, (ch - th * sc) / 2 + ph * sc, pw * sc, ah * sc);
+    c.drawImage(poster, (cw - pw * sc) / 2, (ch - ph * sc) / 2, pw * sc, ph * sc);
     c.restore();
-    /* frente: póster completo, centrado */
-    var s2 = Math.min(cw / pw, (ch * 0.86) / th), x = (cw - pw * s2) / 2, y = (ch - th * s2) / 2 - ch * 0.03;
+    /* frente: póster vertical completo, centrado */
+    var s2 = Math.min(cw / pw, (ch * 0.86) / ph), x = (cw - pw * s2) / 2, y = (ch - ph * s2) / 2 - ch * 0.03;
     c.drawImage(poster, x, y, pw * s2, ph * s2);
-    c.drawImage(anio, x, y + ph * s2, pw * s2, ah * s2);
     /* orillas suaves para que se funda con el fondo */
-    var g = c.createLinearGradient(0, y, 0, y + th * s2);
-    g.addColorStop(0, 'rgba(0,0,0,.9)'); g.addColorStop(.06, 'rgba(0,0,0,0)'); g.addColorStop(.94, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.9)');
-    c.fillStyle = g; c.fillRect(x, y, pw * s2, th * s2);
-    if (x > 1) {
-      var g2 = c.createLinearGradient(x, 0, x + pw * s2, 0);
-      g2.addColorStop(0, 'rgba(0,0,0,.9)'); g2.addColorStop(.05, 'rgba(0,0,0,0)'); g2.addColorStop(.95, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,.9)');
-      c.fillStyle = g2; c.fillRect(x, y, pw * s2, th * s2);
-    }
+    var g = c.createLinearGradient(0, y, 0, y + ph * s2);
+    g.addColorStop(0, 'rgba(0,0,0,.8)'); g.addColorStop(.05, 'rgba(0,0,0,0)'); g.addColorStop(.95, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.8)');
+    c.fillStyle = g; c.fillRect(x, y, pw * s2, ph * s2);
   }
 
   /* 2. Fuego vivo y quemado con WebGL */
@@ -836,7 +829,7 @@ var GALERIA = [];
   caja.focus({ preventScroll: true });
 
   function listo() {
-    if (++listos < 2) return;
+    if (++listos < 1) return;
     componer();
     if (!iniciarGL()) caja.classList.add('sin-gl');
     subir();
@@ -844,9 +837,9 @@ var GALERIA = [];
     var espera;
     window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(function () { if (vivo) { componer(); subir(); } }, 150); });
   }
-  poster.onload = anio.onload = listo;
-  poster.onerror = anio.onerror = terminar;
-  poster.src = 'img/hero.jpg'; anio.src = 'img/2027.jpg';
+  poster.onload = listo;
+  poster.onerror = terminar;
+  poster.src = 'img/poster-2027.jpg'; /* póster vertical completo */
 })();
 </script>
 </body>
