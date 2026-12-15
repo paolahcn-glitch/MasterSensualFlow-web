@@ -16,7 +16,7 @@ Quien trabaja aquí es Paola, organizadora del evento. Está aprendiendo a usar 
 - Fuego rojo/naranja sobre fondo casi negro. Logo con flama. Lema "Cuerpo · Mente · Alma". "MSF Tercera edición".
 - NO usar el morado de la edición 2026.
 - Tipografías: Oswald (títulos), Montserrat (texto), Grenze Gotisch (palabras de acento en letra gótica roja, como la playera 2026) y Permanent Marker (frases a mano), desde Google Fonts. Estilo "fuego urbano": colores del póster, sellos, estrellas de 4 puntas y texto vertical.
-- Los colores están como variables al inicio del `<style>` de `index.html` (`--carbon`, `--brasa`, `--fuego`, `--llama`, etc.).
+- Los colores están como variables al inicio del `<style>` de `index.html` (`--noche`, `--brasa`, `--vino`, `--rojo`, `--fuego`, `--ambar`, `--oro`, etc.).
 
 ## Reglas técnicas
 - Es una página estática: un solo `index.html` con CSS y JavaScript adentro, e imágenes en `img/`. No hace falta instalar nada.
