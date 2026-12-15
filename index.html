@@ -72,26 +72,44 @@ img { max-width: 100%; display: block; }
 .menu { display: flex; gap: 22px; }
 .menu a { text-decoration: none; }
 .menu a:hover { color: var(--hueso); }
-.barra .boton { min-width: 0; padding: 9px 14px; font-size: 11px; gap: 10px; box-shadow: 3px 3px 0 #000; }
+.barra .boton { min-width: 0; padding: 9px 16px; font-size: 11px; gap: 10px; border-radius: 999px; background: #c8401a; box-shadow: 0 4px 16px rgba(200,64,26,.4); }
 @media (max-width: 820px) { .menu { display: none; } }
 
-/* ---------- PORTADA ---------- */
-.hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 70% 45% at 50% 34%, rgba(179,23,10,.42), rgba(81,3,2,.18) 55%, transparent 75%), #000; }
-.hero-logo { position: relative; min-height: 50vh; min-height: 50svh; display: grid; align-content: center; justify-items: center; gap: 22px; padding-top: 64px; text-align: center; }
-.hero-logo .logo { width: min(92vw, 760px); height: auto; filter: drop-shadow(0 8px 34px rgba(192,67,29,.5)); }
-.hero-logo .lema { color: var(--hueso); }
-.hero-logo .rotulo:last-child { color: var(--oro); }
-.hero .poster { width: 100%; max-width: 820px; margin: 0 auto; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+/* ---------- PORTADA: fondo vivo tipo aurora, logo, fecha y botón ---------- */
+.hero { position: relative; overflow: hidden; background: #0f0302; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+.hero #aura { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.hero-centro { position: relative; z-index: 1; display: grid; justify-items: center; gap: 18px; text-align: center; padding-block: 90px 70px; }
+.hero-centro .logo { width: min(90vw, 720px); height: auto; filter: drop-shadow(0 10px 40px rgba(0,0,0,.55)); }
+.hero-fecha { margin: 10px 0 0; font: 600 clamp(14px, 4vw, 19px)/1.5 var(--texto); letter-spacing: .14em; text-transform: uppercase; color: var(--hueso); }
+.hero-fecha span { font-size: .78em; letter-spacing: .18em; color: var(--humo); }
+.hero-edicion { margin: -8px 0 14px; font: 600 11px var(--texto); letter-spacing: .32em; text-transform: uppercase; color: var(--oro); }
 .logo-jj { display: block; width: min(86vw, 520px); height: auto; margin: 6px 0 18px; }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero .lado { position: absolute; top: 24px; display: none; }
-.hero .lado.izq { left: 24px; } .hero .lado.der { right: 24px; }
-@media (min-width: 900px) { .hero .lado { display: block; } }
-.hero-texto { position: relative; margin-top: 0; padding-block: 0 34px; display: grid; justify-items: center; gap: 16px; text-align: center; }
-.hero .fecha { font: 600 clamp(20px, 5.4vw, 34px)/1 var(--texto); letter-spacing: .32em; margin-right: -.32em; text-transform: uppercase; }
-.hero .sede { color: var(--humo); font-size: 14px; letter-spacing: .06em; margin-top: -6px; }
-.hero .sellos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; color: var(--oro); }
-.hero .sellos .sello:nth-child(2) { color: var(--rojo); }
+
+/* Botón píldora con borde brillante que gira */
+@property --giro { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.pildora { --giro: 0deg; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+  padding: 16px 34px; border-radius: 999px; border: 1.5px solid transparent; color: #fff7ef; font: 700 15px var(--texto); letter-spacing: .04em;
+  background: linear-gradient(#c8401a, #c8401a) padding-box, conic-gradient(from var(--giro), rgba(255,190,140,.15), #ffd9b0 12%, rgba(255,190,140,.15) 26%, rgba(255,190,140,.15) 62%, #ff9a5c 74%, rgba(255,190,140,.15) 88%) border-box;
+  box-shadow: 0 10px 34px rgba(200,64,26,.45), inset 0 1px 0 rgba(255,255,255,.18); animation: giro 3.2s linear infinite; transition: transform .15s, box-shadow .2s; }
+.pildora:hover { transform: translateY(-1px); box-shadow: 0 14px 40px rgba(200,64,26,.6), inset 0 1px 0 rgba(255,255,255,.22); }
+.pildora:active { transform: translateY(1px); }
+@keyframes giro { to { --giro: 360deg; } }
+
+/* ---------- AVISO: el precio sube ---------- */
+.aviso { background: var(--noche); border-bottom: 1px solid var(--linea); }
+.aviso .envoltura { display: grid; justify-items: center; gap: 22px; text-align: center; padding-block: 72px; }
+.aviso-titulo { margin: 0; font: 700 clamp(34px, 10vw, 64px)/1.02 var(--display); text-transform: uppercase; color: var(--hueso); }
+.aviso-titulo b { color: var(--rojo); font-weight: 700; }
+.aviso-precios { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 440px); border: 1px solid var(--linea); }
+.aviso-precios > div { padding: 18px 10px; display: grid; gap: 6px; }
+.aviso-precios > div + div { border-left: 1px solid var(--linea); }
+.aviso-precios span { font: 600 11px var(--texto); letter-spacing: .2em; text-transform: uppercase; color: var(--humo); }
+.aviso-precios b { font: 700 clamp(30px, 9vw, 44px)/1 var(--display); color: var(--hueso); }
+.aviso-precios .hoy { background: rgba(200,64,26,.12); }
+.aviso-precios .hoy span { color: var(--fuego); }
+.aviso-precios .luego b { color: var(--humo); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: rgba(185,149,138,.5); }
 .precio-cta { font: 600 13px var(--texto); color: var(--oro); }
 .datos { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--linea); background: var(--noche); }
 .datos > div { padding: 16px 12px; border-right: 1px solid var(--linea); min-width: 0; text-align: center; }
@@ -281,7 +299,7 @@ body.con-entrada { overflow: hidden; }
   .cinta div, .artista.oculto .signo { animation: none; }
   .aparece { opacity: 1; transform: none; transition: none; }
   .pilar h3 span { transition: none; }
-  .hero canvas { display: none; }
+  .pildora { animation: none; }
 }
 </style>
 </head>
@@ -320,30 +338,27 @@ body.con-entrada { overflow: hidden; }
 
 <!-- ===== PORTADA: el póster 2027 es la protagonista ===== -->
 <header class="hero" id="inicio">
-  <div class="hero-logo pad">
-    <span class="rotulo lema">Cuerpo <span class="estrella"></span> Mente <span class="estrella"></span> Alma</span>
-    <picture><source srcset="img/logo-msf.webp" type="image/webp"><img class="logo" src="img/logo-msf.png" width="1200" height="346" alt="Masters Sensual Flow"></picture>
-    <span class="rotulo">MSF · Tercera edición</span>
-  </div>
-  <canvas id="brasas" aria-hidden="true"></canvas>
-  <div class="lado izq vertical" aria-hidden="true">Mexa <b>·</b> Flow</div>
-  <div class="lado der vertical" aria-hidden="true">CDMX <b>·</b> 2027</div>
-  <div class="hero-texto pad">
-    <h1 class="fecha" style="margin:0">Abril 17—18</h1>
-    <div class="sede">Centro Social y Cultural Ícaro · Ciudad de México</div>
-    <div class="sellos" aria-hidden="true">
-      <span class="sello ovalo">MEX · 2027</span>
-      <span class="sello"><span class="estrella"></span> Tercera edición</span>
-    </div>
-    <a class="boton" href="/registro">Comprar Full Pass</a>
-    <span class="precio-cta" id="ctaPrecio">$1,850 en Lanzamiento</span>
-  </div>
-  <div class="datos rotulo">
-    <div><b id="cDias">–</b><span>días</span></div>
-    <div><b>2</b><span>noches de social</span></div>
-    <div><b>GVA</b><span>pase a Ginebra</span></div>
+  <canvas id="aura" aria-hidden="true"></canvas>
+  <div class="hero-centro pad">
+    <h1 style="margin:0"><picture><source srcset="img/logo-msf.webp" type="image/webp"><img class="logo" src="img/logo-msf.png" width="1200" height="346" alt="Masters Sensual Flow"></picture></h1>
+    <p class="hero-fecha">17 y 18 de abril 2027<br><span>Ícaro · Ciudad de México</span></p>
+    <p class="hero-edicion">Tercera edición</p>
+    <a class="pildora" href="/registro">Comprar Full Pass</a>
   </div>
 </header>
+
+<!-- AVISO: los textos y precios se llenan solos desde FASES -->
+<section class="aviso" id="aviso">
+  <div class="envoltura pad">
+    <span class="rotulo"><span class="estrella"></span> <span id="avisoFase">Precio de lanzamiento</span></span>
+    <h2 class="aviso-titulo" id="avisoTitulo">El precio sube pronto</h2>
+    <div class="aviso-precios">
+      <div class="hoy"><span>Hoy</span><b id="avisoHoy">$1,850</b></div>
+      <div class="luego"><span id="avisoCuando">Después</span><b id="avisoLuego">$2,100</b></div>
+    </div>
+    <a class="pildora" href="/registro" id="avisoBoton">Comprar Full Pass</a>
+  </div>
+</section>
 
 <div class="cinta" aria-hidden="true"><div>Cuerpo<span class="estrella"></span>Mente<span class="estrella"></span>Alma<span class="estrella"></span>Bachata is taking over<span class="estrella"></span>Entrenamiento<span class="estrella"></span>Competencia<span class="estrella"></span>Social<span class="estrella"></span>Cuerpo<span class="estrella"></span>Mente<span class="estrella"></span>Alma<span class="estrella"></span>Bachata is taking over<span class="estrella"></span>Entrenamiento<span class="estrella"></span>Competencia<span class="estrella"></span>Social<span class="estrella"></span></div></div>
 
@@ -614,7 +629,7 @@ var GALERIA = [];
     boxFases.appendChild(d);
   });
 
-  var precioHoy = document.getElementById('precioHoy'), subeEn = document.getElementById('subeEn'), ctaPrecio = document.getElementById('ctaPrecio');
+  var precioHoy = document.getElementById('precioHoy'), subeEn = document.getElementById('subeEn'), ctaPrecio = { textContent: '' };
   if (activa) {
     precioHoy.textContent = fmt(activa.precio);
     ctaPrecio.textContent = fmt(activa.precio) + ' en ' + activa.nombre;
@@ -625,6 +640,25 @@ var GALERIA = [];
   } else if (hoyTxt > FASES[FASES.length - 1].hasta) {
     precioHoy.textContent = 'Agotado'; ctaPrecio.textContent = 'Venta cerrada';
   }
+
+  /* ---- Aviso de la segunda pantalla: "el precio sube en X días" ---- */
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function fechaBonita(t) { var d = new Date(t + 'T12:00:00'); return d.getDate() + ' de ' + MESES[d.getMonth()]; }
+  var aviso = document.getElementById('aviso');
+  if (activa) {
+    var faltan = Math.max(1, Math.ceil((new Date(activa.hasta + 'T23:59:59') - hoy) / 864e5));
+    document.getElementById('avisoFase').textContent = 'Precio de ' + activa.nombre.toLowerCase();
+    document.getElementById('avisoHoy').textContent = fmt(activa.precio);
+    document.getElementById('avisoBoton').textContent = 'Aprovechar ' + fmt(activa.precio);
+    if (siguiente) {
+      document.getElementById('avisoTitulo').innerHTML = faltan <= 1 ? 'Hoy es el <b>último día</b> a este precio' : 'El precio sube en <b>' + faltan + ' días</b>';
+      document.getElementById('avisoCuando').textContent = 'Desde el ' + fechaBonita(siguiente.desde);
+      document.getElementById('avisoLuego').textContent = fmt(siguiente.precio);
+    } else {
+      document.getElementById('avisoTitulo').innerHTML = faltan <= 1 ? 'Hoy <b>cierra</b> la venta' : 'La venta cierra en <b>' + faltan + ' días</b>';
+      aviso.querySelector('.luego').remove(); aviso.querySelector('.aviso-precios').style.gridTemplateColumns = '1fr';
+    }
+  } else if (aviso) { aviso.remove(); }
 
   var barraCalor = document.getElementById('barraCalor');
   var t0 = new Date(FASES[0].desde).getTime(), t1 = new Date(FASES[FASES.length - 1].hasta).getTime();
@@ -690,7 +724,7 @@ var GALERIA = [];
 
   /* ---- Días para el evento ---- */
   var evento = new Date('2027-04-17T10:00:00-06:00');
-  document.getElementById('cDias').textContent = Math.max(0, Math.ceil((evento - hoy) / 864e5));
+  var cDias = document.getElementById('cDias'); if (cDias) cDias.textContent = Math.max(0, Math.ceil((evento - hoy) / 864e5));
 
   /* ---- Aparecer y "encenderse" al bajar ---- */
   var aparecen = document.querySelectorAll('.aparece');
@@ -705,26 +739,50 @@ var GALERIA = [];
 
   if (reducir) return;
 
-  /* ---- Brasas que suben sobre el póster ---- */
-  var cv = document.getElementById('brasas'), ctx = cv.getContext('2d'), P = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
-  function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  size(); window.addEventListener('resize', size);
-  function nueva() { return { x: Math.random() * W, y: H * (0.4 + Math.random() * 0.6), r: 0.6 + Math.random() * 1.8, v: 0.3 + Math.random() * 0.9, a: 0.4 + Math.random() * 0.6, o: Math.random() * 6.28 }; }
-  for (var n = 0; n < 55; n++) P.push(nueva());
-  var visible = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
-  (function loop() {
-    requestAnimationFrame(loop);
-    if (!visible) return;
-    ctx.clearRect(0, 0, W, H);
-    P.forEach(function (p, i) {
-      p.y -= p.v; p.o += 0.03; p.x += Math.sin(p.o) * 0.4; p.a -= 0.0025;
-      if (p.a <= 0 || p.y < 0) P[i] = nueva();
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28);
-      ctx.fillStyle = 'rgba(255,' + (120 + Math.floor(p.r * 40)) + ',40,' + Math.max(0, p.a) + ')';
-      ctx.fill();
-    });
-  })();
+  /* ---- (con movimiento reducido no se anima nada más) ---- */
+})();
+/* =====================================================================
+   PORTADA: fondo vivo tipo aurora (ondas rojas lentas). Se pinta a baja resolución
+   para cuidar la batería y se pausa cuando la portada no se ve.
+   ===================================================================== */
+(function () {
+  var cv = document.getElementById('aura'); if (!cv) return;
+  var gl = null; try { gl = cv.getContext('webgl', { antialias: false, alpha: false }); } catch (e) {}
+  var hero = document.getElementById('inicio');
+  if (!gl) { hero.style.background = 'radial-gradient(ellipse 80% 60% at 30% 70%, rgba(179,23,10,.55), transparent 70%), radial-gradient(ellipse 70% 50% at 80% 20%, rgba(81,3,2,.9), transparent 70%), #0f0302'; return; }
+  var VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  var FS = [
+    'precision mediump float;varying vec2 v;uniform float t;uniform vec2 r;',
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}',
+    'float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return s;}',
+    'void main(){',
+    ' vec2 p=v*vec2(r.x/r.y,1.)*.9;float T=t*.05;',
+    ' vec2 q=vec2(fb(p+vec2(0.,T)),fb(p+vec2(5.2,1.3)-T));',              /* ondas que se doblan sobre sí mismas */
+    ' vec2 w=vec2(fb(p+3.*q+vec2(1.7,9.2)+T*1.3),fb(p+3.*q+vec2(8.3,2.8)-T));',
+    ' float f=fb(p+3.*w);',
+    ' float l=smoothstep(.45,1.05,f*1.25+.25*w.x-.1*v.y);',
+    ' vec3 c=mix(vec3(.02,.004,.003),vec3(.22,.02,.01),l);',             /* casi negro a vino */
+    ' c=mix(c,vec3(.62,.08,.03),smoothstep(.7,1.,l)*.8);',               /* brillos rojos */
+    ' c*=1.-.7*length(v-vec2(.5,.48));',                                   /* orillas más oscuras */
+    ' c*=.82;',                                                             /* el centro más calmado para leer el logo */
+    ' gl_FragColor=vec4(c,1.);',
+    '}'].join('\n');
+  function sh(tp, src) { var o = gl.createShader(tp); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+  var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { return; }
+  gl.useProgram(pr);
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+  var uT = gl.getUniformLocation(pr, 't'), uR = gl.getUniformLocation(pr, 'r');
+  var escala = 0.5; /* media resolución: se ve igual de suave y gasta mucho menos */
+  function tam() { cv.width = Math.max(2, Math.round(cv.clientWidth * escala)); cv.height = Math.max(2, Math.round(cv.clientHeight * escala)); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uR, cv.width, cv.height); }
+  tam(); window.addEventListener('resize', tam);
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches, visible = true, t0 = performance.now();
+  function pinta(ahora) { gl.uniform1f(uT, 20 + (ahora - t0) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  if (quieto) { pinta(t0); return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
+  (function loop(ahora) { requestAnimationFrame(loop); if (visible && !document.hidden) pinta(ahora || performance.now()); })();
 })();
 /* =====================================================================
    ENTRADA: póster con fuego vivo; al tocarlo, una flama nace en el centro y lo quema hacia afuera
