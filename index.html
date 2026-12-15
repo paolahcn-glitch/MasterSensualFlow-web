@@ -207,20 +207,19 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 .aviso { padding-block: 16px 48px; color: var(--humo); font-size: 13px; }
 
 /* ---------- GINEBRA ---------- */
-.ruta { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding-block: 6px 26px; }
-.ruta b { display: block; font: 700 clamp(56px, 17vw, 170px)/.85 var(--display); }
-.ruta .fin { text-align: right; }
-.ruta .globo { width: clamp(44px, 11vw, 96px); aspect-ratio: 1.5; position: relative; border: 2px solid var(--hueso); border-radius: 50%; }
-.ruta .globo::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 46%; transform: translateX(-50%); border: 2px solid var(--hueso); border-radius: 50%; }
-.ruta .globo::after { content: ""; position: absolute; inset: -30% 22%; background: var(--rojo); clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
-.ruta span { display: block; margin-top: 8px; }
-.categorias { display: grid; gap: 12px; }
-@media (min-width: 820px) { .categorias { grid-template-columns: repeat(3, 1fr); } }
-.categoria { padding: 20px; border: 1px solid var(--linea); background: rgba(0,0,0,.35); }
-.categoria h3 { margin: 8px 0; font: 700 clamp(36px, 10vw, 54px)/.95 var(--display); text-transform: uppercase; }
-.categoria h3.gotica { color: var(--rojo); }
-.categoria p { margin: 0; color: var(--humo); font-size: 15px; }
-.categoria.estrella-cat { border-color: var(--rojo); box-shadow: 6px 6px 0 var(--rojo); background: #000; }
+.cabeza.centrada { justify-items: center; text-align: center; }
+.cabeza.centrada .logo-jj { margin-inline: auto; }
+.cabeza.centrada p { margin-inline: auto; }
+.globo-ruta { position: relative; width: min(100%, 560px); aspect-ratio: 1; margin: 0 auto 24px; }
+.globo-ruta canvas { width: 100%; height: 100%; display: block; }
+.categorias { display: grid; gap: 14px; }
+@media (min-width: 820px) { .categorias { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+.categoria { padding: 22px 20px; border: 1px solid rgba(240,160,75,.45); background: rgba(15,3,2,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.categoria .rotulo { color: var(--ambar); }
+.categoria h3 { margin: 8px 0 10px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(40px, 12vw, 60px); line-height: .95; letter-spacing: -.03em; text-transform: uppercase; color: var(--hueso); }
+.categoria p { margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 500; font-size: 16px; line-height: 1.55; color: #fff3e8; }
+.categoria.destacada { border-color: var(--ambar); box-shadow: 0 0 40px rgba(200,64,26,.25); }
+.logo-wc { display: block; width: 120px; height: auto; margin: 18px 0 0; }
 .nota { color: var(--humo); font-size: 13px; padding-block: 22px 48px; margin: 0; }
 
 /* ---------- PASES ---------- */
@@ -427,11 +426,42 @@ body.con-entrada { overflow: hidden; }
     </div>
   </section>
 
+  <!-- ===== GINEBRA ===== -->
+  <section id="ginebra" class="brasa">
+    <div class="envoltura pad">
+      <div class="cabeza centrada">
+        <span class="rotulo"><span class="estrella"></span> 03 · Competencia</span>
+        <picture><source srcset="img/logo-jack-jill.webp" type="image/webp"><img class="logo-jj" src="img/logo-jack-jill.png" width="1200" height="465" alt="Jack &amp; Jill Masters" loading="lazy"></picture>
+        <h2>Tu camino a <span class="gotica">Ginebra</span></h2>
+        <p>Master Sensual Flow es el último evento en México con pase a la final del Bachata Social World Cup 2027 en Ginebra, Suiza.</p>
+      </div>
+      <div class="globo-ruta"><canvas id="globo" aria-hidden="true"></canvas></div>
+      <div class="categorias">
+        <div class="categoria destacada">
+          <span class="rotulo">Categoría abierta</span>
+          <h3>Flames</h3>
+          <p>El primer lugar leader y el primer lugar follower ganan su pase directo a la final en el Bachata Social World Cup Geneva 2027.</p>
+          <picture><source srcset="img/logo-world-cup.webp" type="image/webp"><img class="logo-wc" src="img/logo-world-cup.png" width="308" height="338" alt="Bachata Social World Cup" loading="lazy"></picture>
+        </div>
+        <div class="categoria">
+          <span class="rotulo">Categoría amateur</span>
+          <h3>Roots</h3>
+          <p>Para quienes comienzan a competir.</p>
+        </div>
+        <div class="categoria">
+          <span class="rotulo">Batalla de solistas</span>
+          <h3>One vs One</h3>
+        </div>
+      </div>
+      <p class="nota">Para competir necesitas Full Pass. La inscripción es aparte, con su propio pago, y la anunciamos pronto.</p>
+    </div>
+  </section>
+
   <!-- ===== HORARIO ===== -->
   <section id="horario">
     <div class="envoltura pad">
       <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 03 · El fin de semana</span>
+        <span class="rotulo"><span class="estrella"></span> 04 · El fin de semana</span>
         <h2>De la clase a la <span class="gotica">pista</span></h2>
       </div>
       <div class="pestanas" role="tablist" aria-label="Días del evento">
@@ -457,41 +487,6 @@ body.con-entrada { overflow: hidden; }
         </ol>
       </div>
       <p class="aviso">Horario tentativo. Lo vamos afinando y aquí verás siempre la versión más reciente.</p>
-    </div>
-  </section>
-
-  <!-- ===== GINEBRA ===== -->
-  <section id="ginebra" class="brasa">
-    <div class="envoltura pad">
-      <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 04 · Competencia</span>
-        <picture><source srcset="img/logo-jack-jill.webp" type="image/webp"><img class="logo-jj" src="img/logo-jack-jill.png" width="1200" height="465" alt="Jack &amp; Jill Masters" loading="lazy"></picture>
-        <h2>Tu camino a <span class="gotica">Ginebra</span></h2>
-        <p>Master Sensual Flow es el último evento en México con pase a la final del Bachata Social World Cup en Ginebra, Suiza.</p>
-      </div>
-      <div class="ruta aparece">
-        <div><b class="texto-fuego">CDMX</b><span class="rotulo">17—18 abril 2027</span></div>
-        <div class="globo" aria-hidden="true"></div>
-        <div class="fin"><b>GVA</b><span class="rotulo">Final mundial · Suiza</span></div>
-      </div>
-      <div class="categorias">
-        <div class="categoria estrella-cat">
-          <span class="sello caja" style="color:var(--oro)">Restricted<small>Abierta · el 1er lugar leader y follower va directo a la final</small></span>
-          <h3 class="gotica">Flames</h3>
-          <p>Jack and Jill abierto. El primer lugar leader y el primer lugar follower pasan directo a la final en Ginebra.</p>
-        </div>
-        <div class="categoria">
-          <span class="rotulo">Jack and Jill · Principiantes</span>
-          <h3>Roots</h3>
-          <p>Para quienes empiezan a competir y quieren vivir su primera ronda.</p>
-        </div>
-        <div class="categoria">
-          <span class="rotulo">Con Bachata Social Congress</span>
-          <h3>Jam Sessions</h3>
-          <p>Batallas 1 a 1 de solistas, organizadas junto con el congreso de Colombia.</p>
-        </div>
-      </div>
-      <p class="nota">Para competir necesitas Full Pass. La inscripción a la competencia es aparte, con su propio pago, y la anunciamos pronto.</p>
     </div>
   </section>
 
@@ -970,6 +965,104 @@ var GALERIA = [];
   poster.onload = listo;
   poster.onerror = terminar;
   poster.src = 'img/poster-2027.jpg'; /* póster vertical completo */
+})();
+/* =====================================================================
+   GLOBO: avión de Ciudad de México a Ginebra
+   Puntos de tierra: Natural Earth (dominio público) vía world-atlas, por renglones de latitud
+   ===================================================================== */
+(function () {
+  var cv = document.getElementById('globo');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var TIERRA = "|35.2|36.2|37.2|38.4|40.3|41.4 135.2|44.3 141.2|44.4 135.1 146.1|46.5 151.1|47.7 140.4 155.2|48.8 143.5|50.8 136.2 146.6|51.9 93.5 138.5 147.9|52.10 94.6 141.18|53.11 96.7 143.19|54.11 97.8 145.19|55.11 98.9 147.20|56.13 99.11 114.2 150.19|57.15 100.11 115.3 152.18 178.1|58.15 101.11 117.2 156.15|58.16 101.13 118.3 159.13|0.191|56.20 103.16 123.1 164.6 173.2|56.21 105.15 124.1 169.3 175.1|56.22 106.15|56.24 106.15 167.1 179.2|56.24 107.14 158.4 176.5|55.26 107.15 158.1 176.5 182.2 185.1|55.24 106.16 156.3 163.1 166.2 173.7 184.1|55.20 105.18 156.2 161.3 166.1 173.1 176.1|56.17 105.19 155.2 160.5|56.16 105.20 155.3 160.5 170.1|57.15 105.21 154.1 156.1 163.2|57.14 95.5 103.24 153.1 155.2 164.2|57.10 93.34 143.1 154.1 168.1|53.2 56.10 92.35 141.1 153.1 156.1 167.1|52.1 57.8 90.36 140.2 152.1 155.2 163.1 165.2|51.2 89.33 139.2 151.1 153.4 165.1|48.4 88.31 120.3 137.3 149.7 162.1|45.4 88.29 119.5 136.4 147.7 160.1|42.7 87.29 118.7 134.5 145.7 159.1|13.1 40.4 47.2 56.2 86.28 116.9 133.6 143.7 151.1|39.4 47.2 53.1 85.28 114.10 130.8 141.8 150.1|38.4 50.1 84.26 112.10 127.24 153.1|37.5 83.26 110.6 125.26|33.1 35.6 49.2 83.23 107.7 116.1 118.31|32.1 34.7 48.1 83.29 113.34|31.1 33.15 82.63|30.17 81.11 94.2 101.41 146.1|29.18 80.8 99.39 143.3|27.20 81.5 98.37 138.2 143.2|26.20 76.3 85.1 89.1 91.10 103.30 135.1 140.1|25.21 73.4 81.1 84.1 86.1 89.10 100.28 129.1 131.1 137.1|24.21 72.4 81.1 84.4 89.2 92.4 98.32|23.22 70.5 78.1 81.4 90.3 95.33 130.2|22.24 70.6 77.5 84.1 86.3 91.33 126.1|22.22 68.20 89.33 123.1|22.21 45.2 65.53|19.22 42.1 62.1 65.49 115.1|18.16 35.8 60.2 63.48 115.1|17.16 34.7 56.2 62.44 111.1|6.1 15.15 32.6 55.1 59.2 63.36 105.2|7.2 14.13 31.5 52.1 58.1 60.35 101.2|6.3 12.13 29.3 33.1 53.1 55.2 58.34 94.1 97.1|4.19 28.2 36.1 50.3 54.36 92.2|4.19 28.2 33.2 48.43|4.18 23.5 31.2 38.2 46.2 49.2 52.33|3.40 48.2 56.1|1.40 46.2|4.4 10.1 12.3 16.1 18.4 24.6 38.2 47.18|10.3 14.1 16.3 22.6 40.1 43.11 56.1|9.1 15.1 20.5 41.6 50.1|9.3 13.1 17.6 33.1 38.3 45.1|12.1 14.6 24.1";
+  var puntos = [], R0 = Math.PI / 180;
+  TIERRA.split('|').forEach(function (fila, k) {
+    var lat = -56 + k * 1.8, n = Math.max(1, Math.floor(360 * Math.cos(lat * R0) / 1.8));
+    if (!fila) return;
+    fila.split(' ').forEach(function (par) {
+      var d = par.split('.'), i0 = +d[0], m = +d[1];
+      for (var i = i0; i < i0 + m; i++) puntos.push([lat * R0, (-180 + 360 * i / n) * R0]);
+    });
+  });
+  var MX = [19.43 * R0, -99.13 * R0], GVA = [46.2 * R0, 6.14 * R0];
+  var dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, R = 0;
+  function tam() { W = cv.clientWidth; cv.width = cv.height = Math.round(W * dpr); R = W * 0.42; }
+  tam(); window.addEventListener('resize', tam);
+  var lat0 = 28 * R0, lon0 = -46 * R0;
+  function gira(p) { /* proyección ortográfica: x, y, z (z>0 = cara visible) */
+    var c = Math.cos(p[0]), dl = p[1] - lon0;
+    return [c * Math.sin(dl), Math.cos(lat0) * Math.sin(p[0]) - Math.sin(lat0) * c * Math.cos(dl), Math.sin(lat0) * Math.sin(p[0]) + Math.cos(lat0) * c * Math.cos(dl)];
+  }
+  function arco(t) { /* punto del vuelo, elevado sobre la superficie */
+    var a = gira(MX), b = gira(GVA), w = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
+    var s1 = Math.sin((1 - t) * w) / Math.sin(w), s2 = Math.sin(t * w) / Math.sin(w), h = 1 + 0.22 * Math.sin(Math.PI * t);
+    return [(a[0] * s1 + b[0] * s2) * h, (a[1] * s1 + b[1] * s2) * h, (a[2] * s1 + b[2] * s2) * h];
+  }
+  function ve(v) { return v[2] > 0 || v[0] * v[0] + v[1] * v[1] > 1; }
+  function pinta(ms) {
+    var c = W / 2;
+    lon0 = (-46 + 12 * Math.sin(ms / 6000)) * R0;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, W);
+    /* resplandor y esfera */
+    var g = ctx.createRadialGradient(c, c, R * .85, c, c, W * .5);
+    g.addColorStop(0, 'rgba(200,64,26,.35)'); g.addColorStop(1, 'rgba(200,64,26,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, W);
+    g = ctx.createRadialGradient(c - R * .35, c - R * .4, R * .1, c, c, R);
+    g.addColorStop(0, '#3a0b06'); g.addColorStop(1, '#0d0302');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(240,160,75,.35)'; ctx.lineWidth = 1; ctx.stroke();
+    /* tierra en puntos */
+    var r = Math.max(1.2, R / 140);
+    for (var i = 0; i < puntos.length; i++) {
+      var v = gira(puntos[i]);
+      if (v[2] <= 0) continue;
+      ctx.fillStyle = 'rgba(240,' + Math.round(110 + 50 * v[2]) + ',75,' + (.4 + .6 * v[2]).toFixed(2) + ')';
+      ctx.fillRect(c + v[0] * R - r / 2, c - v[1] * R - r / 2, r, r);
+    }
+    /* ruta */
+    var T = 5200, k = (ms % T) / T, tv = Math.min(1, k / .8);
+    tv = tv < .5 ? 2 * tv * tv : 1 - Math.pow(-2 * tv + 2, 2) / 2;
+    ctx.lineWidth = 1.4; ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgba(255,243,232,.35)';
+    ctx.beginPath(); var on = false;
+    for (var j = 0; j <= 80; j++) { var q = arco(j / 80); if (ve(q)) { on ? ctx.lineTo(c + q[0] * R, c - q[1] * R) : ctx.moveTo(c + q[0] * R, c - q[1] * R); on = true; } else on = false; }
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#f0a04b'; ctx.shadowColor = '#c8401a'; ctx.shadowBlur = 10;
+    ctx.beginPath(); on = false;
+    for (j = 0; j <= 80 * tv; j++) { q = arco(j / 80); if (ve(q)) { on ? ctx.lineTo(c + q[0] * R, c - q[1] * R) : ctx.moveTo(c + q[0] * R, c - q[1] * R); on = true; } else on = false; }
+    ctx.stroke(); ctx.shadowBlur = 0;
+    /* ciudades */
+    [[MX, 'CDMX', 1], [GVA, 'GVA', 1]].forEach(function (m) {
+      var v = gira(m[0]); if (v[2] <= 0) return;
+      var x = c + v[0] * R, y = c - v[1] * R, pul = (ms / 1400) % 1;
+      ctx.strokeStyle = 'rgba(240,160,75,' + (1 - pul).toFixed(2) + ')'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, 4 + pul * 14, 0, 7); ctx.stroke();
+      ctx.fillStyle = '#fff3e8'; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill();
+      ctx.font = '800 ' + Math.round(W / 22) + 'px Archivo, sans-serif'; ctx.textAlign = m[2] < 0 ? 'right' : 'left';
+      ctx.fillText(m[1], x + m[2] * 12, y + W / 16);
+    });
+    /* avión */
+    if (k < .8 || k >= .8) {
+      var p = arco(tv), p2 = arco(Math.min(1, tv + .01)), p1 = arco(Math.max(0, tv - .01));
+      if (ve(p) && k < .9) {
+        var x = c + p[0] * R, y = c - p[1] * R, ang = Math.atan2(-(p2[1] - p1[1]), p2[0] - p1[0]);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(ang); var s = W / 34;
+        ctx.globalAlpha = k < .8 ? 1 : 1 - (k - .8) / .1;
+        ctx.fillStyle = '#fff3e8'; ctx.shadowColor = '#f0a04b'; ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(s, 0); ctx.lineTo(.2 * s, .18 * s); ctx.lineTo(-.15 * s, .9 * s); ctx.lineTo(-.4 * s, .9 * s); ctx.lineTo(-.2 * s, .18 * s);
+        ctx.lineTo(-.75 * s, .14 * s); ctx.lineTo(-.95 * s, .45 * s); ctx.lineTo(-1.1 * s, .45 * s); ctx.lineTo(-.98 * s, 0);
+        ctx.lineTo(-1.1 * s, -.45 * s); ctx.lineTo(-.95 * s, -.45 * s); ctx.lineTo(-.75 * s, -.14 * s); ctx.lineTo(-.2 * s, -.18 * s);
+        ctx.lineTo(-.4 * s, -.9 * s); ctx.lineTo(-.15 * s, -.9 * s); ctx.lineTo(.2 * s, -.18 * s); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches, visible = false;
+  if (quieto) { pinta(2000); return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv); else visible = true;
+  (function loop(ahora) { requestAnimationFrame(loop); if (visible && !document.hidden) pinta(ahora || performance.now()); })();
+  pinta(0);
 })();
 </script>
 </body>
