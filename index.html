@@ -1,116 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Master Sensual Flow 2027</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Master Sensual Flow 2027 · Tercera edición. Entrenamiento de técnica para el baile social de bachata. 17 y 18 de abril, Ciudad de México.">
+<meta name="theme-color" content="#0d0503">
+<meta property="og:title" content="Master Sensual Flow 2027 · Cuerpo · Mente · Alma">
+<meta property="og:description" content="17 y 18 de abril de 2027 · Ciudad de México. Clases, masterclass, Jack and Jill con pase a Ginebra, Jam Sessions y dos noches de social.">
+<meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: póster en fuego arriba, luego bandas oscuras que bajan como brasas: programa, precios, registro, sede, preguntas. */
+/*
+  EL RITUAL DEL FUEGO
+  La página se lee de arriba abajo como una fogata que se enciende:
+  portada en llamas → Cuerpo · Mente · Alma → artistas por revelar → el fin de semana
+  → camino a Ginebra → pases (termómetro) → registro → ediciones pasadas → sede → dudas.
+*/
 :root {
   color-scheme: dark;
-  --carbon: #0d0503;
-  --brasa: #1a0905;
-  --ceniza: #3a1a0e;
-  --fuego: #ff6a13;
-  --llama: #ffb347;
-  --hueso: #fff1e6;
-  --humo: #cfa38b;
+  /* Colores de la identidad 2027 */
+  --carbon: #0d0503;   /* fondo casi negro */
+  --brasa: #1a0905;    /* tarjetas */
+  --ceniza: #3a1a0e;   /* líneas y bordes */
+  --rojo: #d8261c;     /* fuego rojo */
+  --fuego: #ff6a13;    /* naranja principal */
+  --llama: #ffb347;    /* amarillo de la llama */
+  --hueso: #fff1e6;    /* texto claro */
+  --humo: #cfa38b;     /* texto suave */
   --display: "Oswald", "Arial Narrow", Impact, sans-serif;
   --texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-body { background: var(--carbon); color: var(--hueso); font: 400 16px/1.6 var(--texto); }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--carbon); color: var(--hueso); font: 400 16px/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.envoltura { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+img { max-width: 100%; }
+.envoltura { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
-/* HERO */
-.hero { position: relative; overflow: hidden; background: var(--carbon); }
-.hero img { display: block; width: 100%; max-width: 760px; margin: 0 auto; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero-texto { position: relative; text-align: center; margin-top: -48px; padding-block: 0 48px; display: grid; gap: 18px; justify-items: center; }
-.fecha { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 6vw, 48px); letter-spacing: .12em; text-transform: uppercase; line-height: 1.1; text-wrap: balance; }
-.sede-corta { color: var(--humo); font-weight: 500; letter-spacing: .04em; }
-.cta { display: inline-flex; align-items: center; gap: 12px; background: var(--fuego); color: #1a0600; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 16px 28px; border-radius: 999px; box-shadow: 0 0 0 1px #ffa15c inset, 0 10px 40px -8px rgba(255,106,19,.65); transition: transform .2s, box-shadow .2s; }
-.cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 1px #ffd0a3 inset, 0 16px 50px -8px rgba(255,106,19,.85); outline: none; }
-.cta small { font-family: var(--texto); font-weight: 600; font-size: 13px; letter-spacing: 0; text-transform: none; background: rgba(0,0,0,.18); padding: 4px 10px; border-radius: 999px; }
+/* ---------- BARRA DE ARRIBA ---------- */
+.barra { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+.barra.solida { background: rgba(13,5,3,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--ceniza); }
+.barra .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+.marca { font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-decoration: none; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.marca svg { width: 16px; height: 22px; }
+.menu { display: flex; gap: 22px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.menu a { text-decoration: none; color: var(--humo); }
+.menu a:hover { color: var(--hueso); }
+.mini-cta { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 8px 16px; border-radius: 999px; background: var(--fuego); color: #1a0600; white-space: nowrap; }
+@media (max-width: 760px) { .menu { display: none; } }
+
+/* ---------- PORTADA ---------- */
+.hero { position: relative; overflow: hidden; background: var(--carbon); padding-top: 56px; isolation: isolate; }
+.hero .poster { display: block; width: 100%; max-width: 760px; margin: 0 auto; -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); mask-image: linear-gradient(#000 62%, transparent 96%); }
+#llamas { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 45%; z-index: -1; filter: blur(8px); opacity: .6; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+#brasas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.hero-texto { position: relative; z-index: 2; text-align: center; margin-top: -20px; padding-block: 0 56px; display: grid; gap: 18px; justify-items: center; }
+.fecha { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 7vw, 56px); letter-spacing: .08em; text-transform: uppercase; line-height: 1.05; text-wrap: balance; text-shadow: 0 2px 12px rgba(0,0,0,.8), 0 0 30px rgba(255,106,19,.5); }
+.sede-corta { color: var(--hueso); font-weight: 500; letter-spacing: .04em; margin-top: -8px; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+.cta { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; background: linear-gradient(180deg, var(--llama), var(--fuego) 55%, var(--rojo)); color: #1a0600; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 16px 28px; border-radius: 999px; box-shadow: 0 0 0 1px #ffc58a inset, 0 10px 44px -6px rgba(255,90,19,.8); transition: transform .2s, box-shadow .2s; }
+.cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 1px #ffe2c4 inset, 0 16px 56px -6px rgba(255,90,19,1); outline: none; }
+.cta small { font-family: var(--texto); font-weight: 600; font-size: 13px; letter-spacing: 0; text-transform: none; background: rgba(0,0,0,.2); padding: 4px 10px; border-radius: 999px; }
 .cuenta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.cuenta div { min-width: 74px; padding: 10px 8px; border: 1px solid var(--ceniza); border-radius: 12px; background: var(--brasa); text-align: center; }
+.cuenta div { min-width: 72px; padding: 10px 8px; border: 1px solid var(--ceniza); border-radius: 12px; background: rgba(26,9,5,.75); text-align: center; }
 .cuenta b { display: block; font-family: var(--display); font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .cuenta span { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--humo); }
 
-/* SECCIONES */
-section { padding-block: 64px; border-top: 1px solid var(--ceniza); }
-.eyebrow { font-family: var(--display); color: var(--llama); text-transform: uppercase; letter-spacing: .2em; font-size: 14px; font-weight: 500; margin: 0 0 8px; }
-h2 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 56px); line-height: 1.02; text-transform: uppercase; margin: 0 0 16px; text-wrap: balance; }
+/* ---------- SECCIONES ---------- */
+section { padding-block: 80px; position: relative; }
+section + section { border-top: 1px solid var(--ceniza); }
+.eyebrow { font-family: var(--display); color: var(--llama); text-transform: uppercase; letter-spacing: .22em; font-size: 14px; font-weight: 500; margin: 0 0 8px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 7vw, 64px); line-height: 1; text-transform: uppercase; margin: 0 0 16px; text-wrap: balance; }
+h2 em { font-style: normal; background: linear-gradient(180deg, var(--llama), var(--fuego) 60%, var(--rojo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lead { max-width: 62ch; color: var(--humo); font-size: 17px; margin: 0; }
-
-.pilares { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; margin-top: 36px; background: var(--ceniza); border: 1px solid var(--ceniza); border-radius: 18px; overflow: hidden; }
-.pilar { background: var(--brasa); padding: 26px 22px; min-width: 0; }
-.pilar h3 { font-family: var(--display); font-weight: 600; font-size: 26px; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; }
-.pilar p { margin: 0; color: var(--humo); font-size: 15px; }
-.pilar .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--llama); border: 1px solid var(--ceniza); padding: 3px 10px; border-radius: 999px; margin-bottom: 14px; }
-
-.geneva { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 22px; border-radius: 18px; background: linear-gradient(100deg, rgba(255,106,19,.18), rgba(255,106,19,0) 70%), var(--brasa); border: 1px solid #5a2a14; }
-.geneva b { font-family: var(--display); font-size: 44px; color: var(--fuego); line-height: 1; }
-.geneva p { margin: 0; min-width: 0; }
-
-/* PRECIOS */
-.fases { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 32px; }
-.fase { padding: 24px; border-radius: 18px; border: 1px solid var(--ceniza); background: var(--brasa); display: grid; gap: 6px; align-content: start; }
-.fase.activa { border-color: var(--fuego); box-shadow: 0 0 0 1px var(--fuego) inset, 0 20px 60px -30px rgba(255,106,19,.9); }
-.fase .nombre { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-size: 18px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.fase .estado { font-family: var(--texto); font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 3px 9px; border-radius: 999px; background: var(--fuego); color: #1a0600; }
-.fase .estado.prox { background: transparent; color: var(--humo); border: 1px solid var(--ceniza); }
-.fase .precio { font-family: var(--display); font-size: 52px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.fase .precio small { font-size: 18px; color: var(--humo); font-weight: 500; }
-.fase .fechas { color: var(--humo); font-size: 14px; }
 .nota { color: var(--humo); font-size: 14px; margin-top: 18px; }
 
-/* REGISTRO */
-.registro { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: start; margin-top: 28px; }
+/* Aparecer al bajar */
+.aparece { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.aparece.visto { opacity: 1; transform: none; }
+
+/* ---------- CUERPO · MENTE · ALMA ---------- */
+.ritual { display: grid; gap: 14px; margin-top: 40px; }
+@media (min-width: 820px) { .ritual { grid-template-columns: repeat(3, 1fr); } }
+.pilar { position: relative; overflow: hidden; border-radius: 22px; padding: 30px 24px 28px; background: var(--brasa); border: 1px solid var(--ceniza); min-width: 0; transition: border-color 1s, box-shadow 1s; }
+.pilar::before { content: ""; position: absolute; left: -20%; right: -20%; bottom: -60%; height: 100%; background: radial-gradient(closest-side, rgba(255,106,19,.55), rgba(216,38,28,.25) 55%, transparent); opacity: 0; transform: translateY(30%); transition: opacity 1.2s ease, transform 1.2s ease; pointer-events: none; }
+.pilar.visto { border-color: #6a2c12; box-shadow: 0 30px 80px -50px rgba(255,106,19,.9); }
+.pilar.visto::before { opacity: 1; transform: none; }
+.pilar > * { position: relative; }
+.pilar .num { font-family: var(--display); font-size: 14px; color: var(--llama); letter-spacing: .2em; }
+.pilar h3 { font-family: var(--display); font-weight: 700; font-size: clamp(48px, 12vw, 72px); line-height: .95; text-transform: uppercase; margin: 6px 0 4px; }
+.pilar .que { font-weight: 600; margin: 0 0 14px; }
+.pilar ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--humo); font-size: 15px; }
+.pilar li { padding-left: 22px; position: relative; }
+.pilar li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: var(--fuego); }
+
+/* ---------- ARTISTAS ---------- */
+.artistas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 230px), 1fr)); gap: 10px; margin-top: 36px; }
+.artista { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--brasa); border: 1px solid var(--ceniza); display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; min-width: 0; }
+.artista .fondo { position: absolute; inset: 0; background-size: cover; background-position: center top; }
+.artista.revelado .fondo { background-image: radial-gradient(120% 80% at 50% 110%, rgba(255,106,19,.75), rgba(216,38,28,.35) 45%, transparent 75%); }
+.artista.revelado .fondo.foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(13,5,3,.95)); }
+.artista .inicial { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 96px; color: rgba(255,241,230,.1); letter-spacing: .02em; }
+.artista > :not(.fondo):not(.inicial) { position: relative; }
+.artista .origen { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--llama); }
+.artista h3 { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.02; text-transform: uppercase; margin: 4px 0 6px; }
+.artista p { margin: 0; font-size: 14px; color: var(--hueso); opacity: .85; }
+.artista .ig { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--llama); text-decoration: none; }
+.artista.oculto { align-items: center; justify-content: center; text-align: center; }
+.artista.oculto svg { width: 44%; max-width: 110px; filter: drop-shadow(0 0 18px rgba(255,106,19,.45)); animation: titila 3.2s ease-in-out infinite; }
+@media (max-width: 520px) { .artista { padding: 12px; } .artista h3 { font-size: 21px; } .artista p { font-size: 12px; line-height: 1.4; } .artista .inicial { display: none; } .artista .ig { font-size: 11px; word-break: break-all; } }
+.artista.oculto span { margin-top: 14px; font-family: var(--display); text-transform: uppercase; letter-spacing: .22em; color: var(--humo); font-size: 14px; }
+@keyframes titila { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+
+/* ---------- HORARIO ---------- */
+.pestanas { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--brasa); border: 1px solid var(--ceniza); margin-top: 28px; }
+.pestanas button { font: 700 15px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--humo); background: none; border: 0; padding: 10px 20px; border-radius: 999px; cursor: pointer; }
+.pestanas button[aria-selected="true"] { background: var(--fuego); color: #1a0600; }
+.pestanas button:focus-visible { outline: 2px solid var(--hueso); outline-offset: 2px; }
+.dia { margin-top: 24px; }
+.dia[hidden] { display: none; }
+.linea { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--ceniza); display: grid; gap: 4px; }
+.linea li { position: relative; display: grid; grid-template-columns: 82px 1fr; gap: 14px; padding: 12px 0 12px 22px; }
+.linea li::before { content: ""; position: absolute; left: -7px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: var(--carbon); border: 2px solid var(--fuego); }
+.linea li.fuerte::before { background: var(--fuego); box-shadow: 0 0 14px var(--fuego); }
+.linea time { font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--llama); font-variant-numeric: tabular-nums; }
+.linea b { display: block; font-size: 17px; }
+.linea span { color: var(--humo); font-size: 14px; }
+
+/* ---------- CAMINO A GINEBRA ---------- */
+.camino { margin-top: 36px; border-radius: 24px; padding: 28px 22px; background: radial-gradient(120% 140% at 0% 100%, rgba(216,38,28,.35), transparent 55%), radial-gradient(90% 120% at 100% 0%, rgba(255,106,19,.18), transparent 60%), var(--brasa); border: 1px solid #5a2a14; }
+.ruta { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 34px; }
+.ruta svg { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 34px; overflow: visible; }
+.ruta .trazo { stroke-dasharray: 6 8; animation: avanza 1.6s linear infinite; }
+@keyframes avanza { to { stroke-dashoffset: -28; } }
+.parada b { display: block; font-family: var(--display); font-size: clamp(24px, 6vw, 36px); text-transform: uppercase; line-height: 1; }
+.parada span { color: var(--humo); font-size: 14px; }
+.parada.fin { text-align: right; }
+.categorias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-top: 18px; }
+.categoria { padding: 22px; border-radius: 18px; background: var(--brasa); border: 1px solid var(--ceniza); min-width: 0; }
+.categoria .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--llama); border: 1px solid var(--ceniza); padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+.categoria h3 { font-family: var(--display); font-weight: 700; font-size: 28px; text-transform: uppercase; margin: 0 0 6px; line-height: 1.05; }
+.categoria p { margin: 0; color: var(--humo); font-size: 15px; }
+
+/* ---------- PASES: TERMÓMETRO ---------- */
+.termometro { margin-top: 36px; padding: 24px 20px; border-radius: 22px; background: var(--brasa); border: 1px solid var(--ceniza); }
+.termometro .titular { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.termometro .ahora { font-family: var(--display); font-size: clamp(44px, 11vw, 72px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.termometro .ahora small { font-size: 18px; color: var(--humo); font-weight: 500; }
+.termometro .sube { font-weight: 600; color: var(--llama); }
+.barra-calor { position: relative; height: 18px; border-radius: 999px; margin: 26px 0 10px; background: linear-gradient(90deg, #ff9a3c 0%, var(--fuego) 40%, var(--rojo) 80%, #8c1010 100%); box-shadow: 0 0 30px -6px rgba(255,106,19,.6); }
+.barra-calor .pasado { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px 0 0 999px; background: rgba(13,5,3,.6); }
+.barra-calor .corte { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--carbon); }
+.barra-calor .hoy { position: absolute; top: 50%; width: 26px; height: 26px; margin-left: -13px; transform: translateY(-50%); border-radius: 50%; background: var(--hueso); border: 4px solid var(--fuego); box-shadow: 0 0 0 6px rgba(255,106,19,.25), 0 0 24px var(--fuego); }
+.fases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fase { min-width: 0; padding: 12px 10px; border-radius: 14px; border: 1px solid transparent; }
+.fase.activa { border-color: var(--fuego); background: rgba(255,106,19,.08); }
+.fase.cerrada { opacity: .45; }
+.fase .nombre { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; font-size: 14px; color: var(--humo); }
+.fase.activa .nombre { color: var(--llama); }
+.fase .precio { font-family: var(--display); font-size: clamp(22px, 5.5vw, 34px); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fase.cerrada .precio { text-decoration: line-through; }
+.fase .fechas { color: var(--humo); font-size: 12px; line-height: 1.35; }
+.incluye { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none; }
+.incluye li { padding-left: 26px; position: relative; font-size: 15px; }
+.incluye li::before { content: "✓"; position: absolute; left: 0; color: var(--fuego); font-weight: 700; }
+
+/* ---------- REGISTRO ---------- */
+.registro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px; align-items: start; margin-top: 28px; }
 .pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: paso; }
 .pasos li { counter-increment: paso; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
 .pasos li::before { content: counter(paso); font-family: var(--display); font-weight: 700; font-size: 22px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--brasa); border: 1px solid var(--fuego); color: var(--llama); }
 .pasos b { display: block; font-size: 16px; }
 .pasos span { color: var(--humo); font-size: 14px; }
-.ir-registro { background: var(--brasa); border: 1px solid var(--ceniza); border-radius: 18px; padding: 28px 22px; display: grid; gap: 14px; text-align: center; min-width: 0; }
+.ir-registro { background: var(--brasa); border: 1px solid var(--ceniza); border-radius: 20px; padding: 28px 22px; display: grid; gap: 14px; text-align: center; min-width: 0; }
 .ir-registro p { margin: 0; color: var(--humo); font-size: 15px; }
-.boton-registro { display: block; padding: 20px 16px; border-radius: 14px; background: var(--fuego); color: #1a0600; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; transition: transform .15s ease, background .15s ease; }
-.boton-registro:hover { background: var(--llama); transform: translateY(-2px); }
+.boton-registro { display: block; padding: 20px 16px; border-radius: 14px; background: linear-gradient(180deg, var(--llama), var(--fuego) 55%, var(--rojo)); color: #1a0600; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; transition: transform .15s ease, filter .15s ease; }
+.boton-registro:hover { filter: brightness(1.1); transform: translateY(-2px); }
 .boton-registro:focus-visible { outline: 2px solid var(--hueso); outline-offset: 3px; }
 
-/* SEDE */
-.sede { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 24px; }
-.dato { padding: 20px 0; border-bottom: 1px solid var(--ceniza); display: grid; gap: 2px; }
+/* ---------- GALERÍA ---------- */
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); gap: 10px; margin-top: 32px; }
+.galeria figure { margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 1; background: var(--brasa); border: 1px solid var(--ceniza); position: relative; }
+.galeria figure:first-child { grid-column: span 2; grid-row: span 2; }
+.galeria img, .galeria video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.galeria .vacio { display: grid; place-items: center; height: 100%; color: var(--ceniza); }
+.galeria .vacio svg { width: 34%; max-width: 70px; opacity: .8; }
+.galeria figure:first-child .vacio { color: var(--humo); text-align: center; padding: 16px; font-family: var(--display); text-transform: uppercase; letter-spacing: .16em; font-size: 15px; }
+
+/* ---------- SEDE ---------- */
+.sede { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 24px; margin-top: 24px; }
+.dato { padding: 18px 0; border-bottom: 1px solid var(--ceniza); display: grid; gap: 2px; }
 .dato span { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--humo); }
 .dato b { font-size: 17px; font-weight: 600; }
 
-/* FAQ */
+/* ---------- PREGUNTAS ---------- */
 details { border-bottom: 1px solid var(--ceniza); padding: 18px 0; }
 summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font-family: var(--display); color: var(--fuego); font-size: 24px; line-height: 1; }
 details[open] summary::after { content: "–"; }
 summary:focus-visible { outline: 2px solid var(--fuego); outline-offset: 4px; }
 details p { color: var(--humo); margin: 10px 0 0; max-width: 64ch; }
 
-/* PIE */
-footer { border-top: 1px solid var(--ceniza); text-align: center; padding-block: 0 40px; }
+/* ---------- PIE ---------- */
+footer { border-top: 1px solid var(--ceniza); text-align: center; padding-block: 0 48px; }
 footer img { display: block; width: 100%; max-width: 760px; margin: 0 auto; -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%); }
 footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
-.ig { font-family: var(--display); font-size: 22px; letter-spacing: .06em; color: var(--hueso); text-decoration: none; }
+.ig-pie { font-family: var(--display); font-size: 22px; letter-spacing: .06em; color: var(--hueso); text-decoration: none; }
 
-@media (max-width: 520px) {
-  .geneva { grid-template-columns: 1fr; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #llamas, #brasas { display: none; }
+  .aparece { opacity: 1; transform: none; transition: none; }
+  .pilar::before { transition: none; }
+  .artista.oculto svg, .ruta .trazo { animation: none; }
 }
-@media (prefers-reduced-motion: reduce) { .hero canvas { display: none; } .cta { transition: none; } }
 </style>
+</head>
+<body>
 
+<!-- Dibujo de la flama (se reutiliza en varias partes) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gradFlama" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#d8261c"/><stop offset=".55" stop-color="#ff6a13"/><stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <symbol id="flama" viewBox="0 0 64 88">
+      <path fill="url(#gradFlama)" d="M32 0c4 16 22 26 22 50a22 22 0 0 1-44 0c0-10 5-17 10-22 0 8 4 13 9 14-6-14 0-30 3-42z"/>
+      <path fill="#fff1e6" opacity=".55" d="M32 46c2 8 10 12 10 22a10 10 0 0 1-20 0c0-6 6-12 10-22z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="barra" id="barra" aria-label="Principal">
+  <div class="envoltura">
+    <a class="marca" href="#"><svg aria-hidden="true"><use href="#flama"/></svg>MSF 2027</a>
+    <div class="menu">
+      <a href="#ritual">El ritual</a>
+      <a href="#artistas">Artistas</a>
+      <a href="#horario">Horario</a>
+      <a href="#ginebra">Ginebra</a>
+      <a href="#pases">Pases</a>
+    </div>
+    <a class="mini-cta" href="/registro">Comprar pase</a>
+  </div>
+</nav>
 
 <header class="hero">
-  <img src="img/hero.jpg" alt="Masters Sensual Flow · Cuerpo, Mente, Alma · Tercera edición">
+  <canvas id="llamas" aria-hidden="true"></canvas>
+  <img class="poster" src="img/hero.jpg" alt="Masters Sensual Flow · Cuerpo, Mente, Alma · Tercera edición">
   <canvas id="brasas" aria-hidden="true"></canvas>
   <div class="hero-texto envoltura">
-    <div class="fecha">17 y 18 de abril · 2027</div>
+    <h1 class="fecha" style="margin:0">17 y 18 de abril · 2027</h1>
     <div class="sede-corta">Centro Social y Cultural Ícaro · Ciudad de México</div>
-    <a class="cta" href="/registro">Comprar Full Pass <small>$1,850 en Lanzamiento</small></a>
+    <a class="cta" href="/registro" id="ctaHero">Comprar Full Pass <small id="ctaPrecio">$1,850 en Lanzamiento</small></a>
     <div class="cuenta" aria-label="Cuenta regresiva al evento">
       <div><b id="cDias">–</b><span>días</span></div>
       <div><b id="cHoras">–</b><span>horas</span></div>
@@ -120,33 +265,151 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
 </header>
 
 <main>
-  <section id="que-es">
+  <!-- ===== CUERPO · MENTE · ALMA ===== -->
+  <section id="ritual">
     <div class="envoltura">
-      <p class="eyebrow">Tercera edición</p>
-      <h2>Entrena la técnica del baile social</h2>
-      <p class="lead">Master Sensual Flow es un fin de semana para bailar mejor en la pista: técnica de conexión, musicalidad y movimiento pensados para el social de bachata. Dos días de clases, competencia y social.</p>
-      <div class="pilares">
-        <div class="pilar"><span class="tag">Entrenamiento</span><h3>Clases y masterclass</h3><p>Bloques de técnica aplicada al social, con un programa distinto al de otros congresos.</p></div>
-        <div class="pilar"><span class="tag">Competencia</span><h3>Jack and Jill</h3><p>Categorías Principiantes y Abierta. Requiere Full Pass y su inscripción se hace aparte.</p></div>
-        <div class="pilar"><span class="tag">Competencia</span><h3>Jam Sessions</h3><p>Batallas 1 a 1 de solistas, junto con Bachata Social Congress Colombia.</p></div>
-        <div class="pilar"><span class="tag">Social</span><h3>Dos noches de social</h3><p>Para poner en la pista todo lo que entrenaste en el día.</p></div>
-      </div>
-      <div class="geneva">
-        <b>GENEVA</b>
-        <p>Último evento en México con pase a la <strong>Geneva World Bachata Cup</strong>. El primer lugar leader y el primer lugar follower del Jack and Jill pasan directo a la final.</p>
+      <p class="eyebrow">MSF · Tercera edición</p>
+      <h2>El ritual del <em>fuego</em></h2>
+      <p class="lead">Master Sensual Flow no es un congreso más. Es un fin de semana para entrenar la técnica del baile social de bachata: lo que de verdad usas en la pista. Lo vivimos en tres partes.</p>
+      <div class="ritual">
+        <article class="pilar aparece">
+          <div class="num">01</div>
+          <h3>Cuerpo</h3>
+          <p class="que">La técnica que sostiene tu baile.</p>
+          <ul>
+            <li>Clases de técnica aplicada al social</li>
+            <li>Conexión, guía y respuesta</li>
+            <li>Menstyle y estilo personal</li>
+          </ul>
+        </article>
+        <article class="pilar aparece">
+          <div class="num">02</div>
+          <h3>Mente</h3>
+          <p class="que">Escuchar, entender y decidir en la música.</p>
+          <ul>
+            <li>Masterclass de musicalidad</li>
+            <li>Improvisación en el Jack and Jill</li>
+            <li>Jam Sessions: batallas 1 a 1 de solistas</li>
+          </ul>
+        </article>
+        <article class="pilar aparece">
+          <div class="num">03</div>
+          <h3>Alma</h3>
+          <p class="que">Donde todo se junta: la pista.</p>
+          <ul>
+            <li>Dos noches de social</li>
+            <li>Bailar con artistas de México y del mundo</li>
+            <li>Una comunidad que entrena junta</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="precios">
+  <!-- ===== ARTISTAS =====
+       Para revelar a una persona artista: en el <script> de abajo busca "ARTISTAS"
+       y llena sus datos. Las tarjetas que sobran se muestran como "Por revelar". -->
+  <section id="artistas">
+    <div class="envoltura">
+      <p class="eyebrow">Line up 2027</p>
+      <h2>Quienes <em>encienden</em> la pista</h2>
+      <p class="lead">Cada semana se enciende una flama nueva. Síguenos en <a href="https://instagram.com/masterssensualflow" target="_blank" rel="noopener">@masterssensualflow</a> para enterarte primero.</p>
+      <div class="artistas" id="listaArtistas"></div>
+    </div>
+  </section>
+
+  <!-- ===== HORARIO ===== -->
+  <section id="horario">
+    <div class="envoltura">
+      <p class="eyebrow">El fin de semana</p>
+      <h2>Dos días, <em>de la clase a la pista</em></h2>
+      <p class="lead">Horario tentativo. Lo vamos afinando y aquí verás siempre la versión más reciente.</p>
+      <div class="pestanas" role="tablist" aria-label="Días del evento">
+        <button role="tab" id="tabSab" aria-controls="diaSab" aria-selected="true">Sábado 17</button>
+        <button role="tab" id="tabDom" aria-controls="diaDom" aria-selected="false" tabindex="-1">Domingo 18</button>
+      </div>
+      <div class="dia" id="diaSab" role="tabpanel" aria-labelledby="tabSab">
+        <ol class="linea">
+          <li><time>10:00</time><div><b>Recepción</b><span>Muestra tu QR y recibe tu pulsera.</span></div></li>
+          <li class="fuerte"><time>11:00</time><div><b>Clases</b><span>Bloques de técnica en dos salas a la vez.</span></div></li>
+          <li class="fuerte"><time>17:00</time><div><b>Masterclass</b><span>Con artistas estelares.</span></div></li>
+          <li><time>18:15</time><div><b>Jack and Jill</b><span>Roots completo y rondas preliminares de Flames.</span></div></li>
+          <li class="fuerte"><time>21:30</time><div><b>Social</b><span>Primera noche en la pista.</span></div></li>
+          <li><time>22:30</time><div><b>Jam Sessions</b><span>Batallas 1 a 1 de solistas, junto con Bachata Social Congress.</span></div></li>
+        </ol>
+      </div>
+      <div class="dia" id="diaDom" role="tabpanel" aria-labelledby="tabDom" hidden>
+        <ol class="linea">
+          <li><time>10:00</time><div><b>Recepción</b><span>Entra con tu pulsera del sábado.</span></div></li>
+          <li class="fuerte"><time>11:00</time><div><b>Clases</b><span>Segundo día de técnica.</span></div></li>
+          <li class="fuerte"><time>17:00</time><div><b>Masterclass</b><span>Cierre del entrenamiento.</span></div></li>
+          <li class="fuerte"><time>Noche</time><div><b>Social de cierre</b><span>Con la gran final del Jack and Jill Flames y la entrega del pase a Ginebra.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAMINO A GINEBRA ===== -->
+  <section id="ginebra">
+    <div class="envoltura">
+      <p class="eyebrow">Competencia</p>
+      <h2>Tu camino a <em>Ginebra</em></h2>
+      <p class="lead">Master Sensual Flow es el último evento en México con pase a la final del Bachata Social World Cup en Ginebra, Suiza.</p>
+      <div class="camino aparece">
+        <div class="ruta">
+          <svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true">
+            <path class="trazo" d="M4 26 Q50 -6 96 26" fill="none" stroke="#ff6a13" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="parada"><b>CDMX</b><span>17 y 18 de abril 2027<br>Master Sensual Flow</span></div>
+          <div class="parada fin"><b>Ginebra</b><span>Final mundial<br>Suiza</span></div>
+        </div>
+        <div class="categorias">
+          <div class="categoria">
+            <span class="tag">Jack and Jill · Abierta</span>
+            <h3>Flames</h3>
+            <p>El primer lugar leader y el primer lugar follower pasan directo a la final en Ginebra.</p>
+          </div>
+          <div class="categoria">
+            <span class="tag">Jack and Jill · Principiantes</span>
+            <h3>Roots</h3>
+            <p>Para quienes empiezan a competir y quieren vivir su primera ronda.</p>
+          </div>
+          <div class="categoria">
+            <span class="tag">Con Bachata Social Congress</span>
+            <h3>Jam Sessions</h3>
+            <p>Batallas 1 a 1 de solistas, organizadas junto con el congreso de Colombia.</p>
+          </div>
+        </div>
+      </div>
+      <p class="nota">Para competir necesitas Full Pass. La inscripción a la competencia es aparte, con su propio pago, y la anunciamos pronto.</p>
+    </div>
+  </section>
+
+  <!-- ===== PASES ===== -->
+  <section id="pases">
     <div class="envoltura">
       <p class="eyebrow">Full Pass</p>
-      <h2>Entre antes, mejor precio</h2>
-      <div class="fases" id="fases"></div>
-      <p class="nota">Pago por transferencia SPEI, sin comisiones extra. Tu boleto con código QR llega a tu correo cuando validamos tu pago.</p>
+      <h2>Mientras más tarde, <em>más calor</em></h2>
+      <p class="lead">El precio sube por fases. Mira en qué punto del termómetro estamos hoy.</p>
+      <div class="termometro aparece">
+        <div class="titular">
+          <div class="ahora" id="precioHoy">$1,850 <small>MXN</small></div>
+          <div class="sube" id="subeEn"></div>
+        </div>
+        <div class="barra-calor" id="barraCalor" aria-hidden="true"></div>
+        <div class="fases" id="fases"></div>
+        <ul class="incluye">
+          <li>Todas las clases y masterclass</li>
+          <li>Las dos noches de social</li>
+          <li>Ver el Jack and Jill y las Jam Sessions</li>
+          <li>Derecho a inscribirte a competencia</li>
+        </ul>
+      </div>
+      <p class="nota">Pago por transferencia SPEI, sin comisiones extra. Tu boleto con código QR llega a tu correo cuando validamos tu pago. La venta cierra el 10 de abril de 2027.</p>
     </div>
   </section>
 
+  <!-- ===== REGISTRO ===== -->
   <section id="registro">
     <div class="envoltura">
       <p class="eyebrow">Registro</p>
@@ -167,14 +430,19 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
     </div>
   </section>
 
-  <section id="artistas">
+  <!-- ===== EDICIONES PASADAS =====
+       Para agregar fotos: súbelas a la carpeta img/galeria/ y escribe su nombre
+       en la lista GALERIA del <script> de abajo. Si la lista está vacía, se ven espacios "muy pronto". -->
+  <section id="ediciones">
     <div class="envoltura">
-      <p class="eyebrow">Line up</p>
-      <h2>Artistas</h2>
-      <p class="lead">Muy pronto anunciamos a los maestros de esta edición. Síguenos en Instagram para enterarte primero.</p>
+      <p class="eyebrow">Ediciones pasadas</p>
+      <h2>Así se vive <em>Masters</em></h2>
+      <p class="lead">Dos ediciones encendiendo la pista en la Ciudad de México.</p>
+      <div class="galeria" id="galeria"></div>
     </div>
   </section>
 
+  <!-- ===== SEDE ===== -->
   <section id="sede">
     <div class="envoltura">
       <p class="eyebrow">Dónde</p>
@@ -186,12 +454,13 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
         </div>
         <div>
           <div class="dato"><span>Fechas</span><b>Sábado 17 y domingo 18 de abril de 2027</b></div>
+          <div class="dato"><span>Cómo llegar</span><b><a href="https://www.google.com/maps/search/?api=1&query=C.+Amado+Nervo+53,+Agricultura,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Abrir en Google Maps</a></b></div>
         </div>
       </div>
-      <p class="nota"><a href="https://www.google.com/maps/search/?api=1&query=C.+Amado+Nervo+53,+Agricultura,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
     </div>
   </section>
 
+  <!-- ===== PREGUNTAS ===== -->
   <section id="preguntas">
     <div class="envoltura">
       <p class="eyebrow">Dudas</p>
@@ -206,33 +475,138 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
 <footer>
   <img src="img/2027.jpg" alt="2027">
   <div class="envoltura">
-    <a class="ig" href="https://instagram.com/masterssensualflow" target="_blank" rel="noopener">@masterssensualflow</a>
+    <a class="ig-pie" href="https://instagram.com/masterssensualflow" target="_blank" rel="noopener">@masterssensualflow</a>
     <p>Cuerpo · Mente · Alma</p>
   </div>
 </footer>
 
 <script>
+/* =====================================================================
+   DATOS QUE PUEDES CAMBIAR
+   ===================================================================== */
+
+/* FASES DEL FULL PASS: precio y fechas (año-mes-día). */
+var FASES = [
+  { nombre: 'Lanzamiento', precio: 1850, desde: '2026-11-30', hasta: '2026-12-31', texto: '30 nov al 31 dic' },
+  { nombre: 'Preventa',    precio: 2100, desde: '2027-01-01', hasta: '2027-02-28', texto: '1 ene al 28 feb' },
+  { nombre: 'Última fase', precio: 2400, desde: '2027-03-01', hasta: '2027-04-10', texto: '1 mar al 10 abr' }
+];
+
+/* ARTISTAS: para revelar a alguien, agrega sus datos aquí.
+   foto es opcional: sube la imagen a img/artistas/ y escribe su nombre, por ejemplo 'img/artistas/andres-yessica.jpg'. */
+var ARTISTAS = [
+  { nombre: 'Andrés y Yessica', origen: 'Colombia · España', texto: 'Dos veces campeones mundiales. Técnica limpia en todos los estilos.', ig: 'andresyyessica', foto: '' },
+  { nombre: 'David y Laura', origen: 'Bogotá, Colombia', texto: 'Creadores del Bachata Social Style y anfitriones de las Jam Sessions.', ig: 'davidylauradancers', foto: '' }
+];
+var TOTAL_ARTISTAS = 8; /* cuántas tarjetas mostrar en total (las que faltan salen "Por revelar") */
+
+/* GALERÍA: nombres de fotos dentro de img/galeria/, por ejemplo 'social-2026.jpg'. */
+var GALERIA = [];
+
+/* =====================================================================
+   DE AQUÍ PARA ABAJO ES EL FUNCIONAMIENTO DE LA PÁGINA
+   ===================================================================== */
 (function () {
-  var FASES = [
-    { nombre: 'Lanzamiento', precio: 1850, desde: '2026-11-30', hasta: '2026-12-31', texto: '30 nov al 31 dic 2026' },
-    { nombre: 'Preventa', precio: 2100, desde: '2027-01-01', hasta: '2027-02-28', texto: '1 ene al 28 feb 2027' },
-    { nombre: 'Última fase', precio: 2400, desde: '2027-03-01', hasta: '2027-04-10', texto: '1 mar al 10 abr 2027' }
-  ];
-  var hoy = new Date().toISOString().slice(0, 10);
-  var box = document.getElementById('fases');
+  var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(n) { return '$' + n.toLocaleString('es-MX'); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function flama() { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 64 88'); s.setAttribute('aria-hidden', 'true'); var u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#flama'); s.appendChild(u); return s; }
+
+  /* ---- Barra de arriba se vuelve sólida al bajar ---- */
+  var barra = document.getElementById('barra');
+  function barraScroll() { barra.classList.toggle('solida', window.scrollY > 40); }
+  barraScroll(); window.addEventListener('scroll', barraScroll, { passive: true });
+
+  /* ---- Pases: termómetro ---- */
+  var hoy = new Date();
+  var hoyTxt = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  var activa = null, siguiente = null;
+  FASES.forEach(function (f, i) { if (hoyTxt >= f.desde && hoyTxt <= f.hasta) { activa = f; siguiente = FASES[i + 1] || null; } });
+  if (!activa && hoyTxt < FASES[0].desde) { siguiente = FASES[0]; }
+
+  var boxFases = document.getElementById('fases');
   FASES.forEach(function (f) {
-    var activa = hoy >= f.desde && hoy <= f.hasta, pasada = hoy > f.hasta;
-    var d = document.createElement('div');
-    d.className = 'fase' + (activa ? ' activa' : '');
-    d.innerHTML = '<div class="nombre"><span></span><span class="estado' + (activa ? '' : ' prox') + '"></span></div>' +
-      '<div class="precio"></div><div class="fechas"></div>';
-    d.querySelector('.nombre span').textContent = f.nombre;
-    d.querySelector('.estado').textContent = activa ? 'AHORA' : (pasada ? 'CERRADA' : 'PRÓXIMA');
-    d.querySelector('.precio').innerHTML = '$' + f.precio.toLocaleString('es-MX') + ' <small>MXN</small>';
-    d.querySelector('.fechas').textContent = f.texto;
-    box.appendChild(d);
+    var d = el('div', 'fase' + (f === activa ? ' activa' : '') + (hoyTxt > f.hasta ? ' cerrada' : ''));
+    d.appendChild(el('div', 'nombre', f.nombre));
+    d.appendChild(el('div', 'precio', fmt(f.precio)));
+    d.appendChild(el('div', 'fechas', f.texto));
+    boxFases.appendChild(d);
   });
 
+  var precioHoy = document.getElementById('precioHoy'), subeEn = document.getElementById('subeEn');
+  if (activa) {
+    precioHoy.innerHTML = fmt(activa.precio) + ' <small>MXN · ' + activa.nombre + '</small>';
+    document.getElementById('ctaPrecio').textContent = fmt(activa.precio) + ' en ' + activa.nombre;
+    var dias = Math.round((new Date(activa.hasta + 'T23:59:59') - hoy) / 864e5);
+    subeEn.textContent = siguiente
+      ? (dias <= 1 ? 'Último día a este precio' : 'Sube a ' + fmt(siguiente.precio) + ' en ' + dias + ' días')
+      : (dias <= 1 ? 'Hoy cierra la venta' : 'La venta cierra en ' + dias + ' días');
+  } else if (hoyTxt > FASES[FASES.length - 1].hasta) {
+    precioHoy.textContent = 'Venta cerrada';
+    document.getElementById('ctaPrecio').textContent = 'Venta cerrada';
+  }
+
+  var barraCalor = document.getElementById('barraCalor');
+  var t0 = new Date(FASES[0].desde).getTime(), t1 = new Date(FASES[FASES.length - 1].hasta).getTime();
+  function pos(fecha) { return Math.min(100, Math.max(0, (new Date(fecha).getTime() - t0) / (t1 - t0) * 100)); }
+  var pHoy = pos(hoyTxt);
+  var pasado = el('div', 'pasado'); pasado.style.width = pHoy + '%'; barraCalor.appendChild(pasado);
+  FASES.slice(1).forEach(function (f) { var c = el('div', 'corte'); c.style.left = pos(f.desde) + '%'; barraCalor.appendChild(c); });
+  var marca = el('div', 'hoy'); marca.style.left = pHoy + '%'; barraCalor.appendChild(marca);
+
+  /* ---- Artistas ---- */
+  var lista = document.getElementById('listaArtistas');
+  ARTISTAS.forEach(function (a) {
+    var c = el('article', 'artista revelado aparece');
+    var fondo = el('div', 'fondo' + (a.foto ? ' foto' : ''));
+    if (a.foto) fondo.style.backgroundImage = 'url("' + a.foto + '")';
+    c.appendChild(fondo);
+    if (!a.foto) c.appendChild(el('div', 'inicial', a.nombre.split(' ').filter(function (w) { return w.length > 1; }).map(function (w) { return w[0]; }).join('')));
+    c.appendChild(el('div', 'origen', a.origen));
+    c.appendChild(el('h3', null, a.nombre));
+    if (a.texto) c.appendChild(el('p', null, a.texto));
+    if (a.ig) { var l = el('a', 'ig', '@' + a.ig); l.href = 'https://instagram.com/' + a.ig; l.target = '_blank'; l.rel = 'noopener'; c.appendChild(l); }
+    lista.appendChild(c);
+  });
+  for (var i = ARTISTAS.length; i < TOTAL_ARTISTAS; i++) {
+    var o = el('div', 'artista oculto aparece'); o.setAttribute('aria-label', 'Artista por revelar');
+    o.appendChild(flama()); o.appendChild(el('span', null, 'Por revelar'));
+    lista.appendChild(o);
+  }
+
+  /* ---- Galería ---- */
+  var gal = document.getElementById('galeria');
+  if (GALERIA.length) {
+    GALERIA.forEach(function (nombre) {
+      var f = el('figure', 'aparece'), es = /\.(mp4|webm|mov)$/i.test(nombre), m;
+      if (es) { m = el('video'); m.src = 'img/galeria/' + nombre; m.muted = true; m.loop = true; m.playsInline = true; m.autoplay = !reducir; m.setAttribute('playsinline', ''); }
+      else { m = el('img'); m.src = 'img/galeria/' + nombre; m.loading = 'lazy'; m.alt = 'Master Sensual Flow, edición pasada'; }
+      f.appendChild(m); gal.appendChild(f);
+    });
+  } else {
+    for (var g = 0; g < 5; g++) {
+      var f = el('figure'), v = el('div', 'vacio');
+      if (g === 0) v.textContent = 'Muy pronto: fotos y videos de las ediciones pasadas'; else v.appendChild(flama());
+      f.appendChild(v); gal.appendChild(f);
+    }
+  }
+
+  /* ---- Horario: pestañas ---- */
+  var tabs = [document.getElementById('tabSab'), document.getElementById('tabDom')];
+  function elegir(t) {
+    tabs.forEach(function (b) {
+      var si = b === t; b.setAttribute('aria-selected', si); b.tabIndex = si ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !si;
+    });
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { elegir(b); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = tabs[(i + 1) % 2]; elegir(n); n.focus(); }
+    });
+  });
+
+  /* ---- Cuenta regresiva ---- */
   var evento = new Date('2027-04-17T10:00:00-06:00');
   function tick() {
     var ms = Math.max(0, evento - new Date());
@@ -242,16 +616,66 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
   }
   tick(); setInterval(tick, 30000);
 
+  /* ---- Aparecer y "encenderse" al bajar ---- */
+  var aparecen = document.querySelectorAll('.aparece');
+  if ('IntersectionObserver' in window && !reducir) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    aparecen.forEach(function (n) { io.observe(n); });
+  } else {
+    aparecen.forEach(function (n) { n.classList.add('visto'); });
+  }
 
-  // Brasas que suben sobre el arte del póster
-  var cv = document.getElementById('brasas');
-  if (!cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ctx = cv.getContext('2d'), P = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (reducir) return;
+
+  /* ---- Fuego de la portada ----
+     Una fogata hecha con píxeles: cada punto toma el calor del de abajo y se enfría un poco.
+     El navegador la agranda y la difumina para que se vea como llama. */
+  var lienzo = document.getElementById('llamas'), fx = lienzo.getContext('2d');
+  var FW = 120, FH = 60, calor = new Uint8Array(FW * FH), img = fx.createImageData(FW, FH);
+  lienzo.width = FW; lienzo.height = FH;
+  var paleta = [];
+  for (var k = 0; k < 37; k++) {
+    var t = k / 36;
+    paleta.push([
+      Math.round(Math.min(255, t * 2.6 * 255)),
+      Math.round(Math.max(0, Math.min(170, (t - 0.4) * 1.6 * 255))),
+      Math.round(Math.max(0, Math.min(40, (t - 0.85) * 300))),
+      Math.round(Math.min(230, t * 3 * 255))
+    ]);
+  }
+  for (var x = 0; x < FW; x++) calor[(FH - 1) * FW + x] = 36;
+  function avivar() {
+    for (var x = 0; x < FW; x++) {
+      for (var y = 1; y < FH; y++) {
+        var i = y * FW + x, v = calor[i];
+        if (!v) { calor[i - FW] = 0; continue; }
+        var r = (Math.random() * 3.6) | 0, d = i - (r - 1);
+        calor[Math.max(0, d - FW)] = Math.max(0, v - (r & 1));
+      }
+    }
+    for (var p = 0; p < calor.length; p++) {
+      var c = paleta[calor[p]], o = p * 4;
+      img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = c[3];
+    }
+    fx.putImageData(img, 0, 0);
+  }
+
+  /* ---- Brasas que suben ---- */
+  var cv = document.getElementById('brasas'), ctx = cv.getContext('2d'), P = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
   function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); window.addEventListener('resize', size);
   function nueva() { return { x: Math.random() * W, y: H * (0.55 + Math.random() * 0.5), r: 0.6 + Math.random() * 1.8, v: 0.3 + Math.random() * 0.9, a: 0.4 + Math.random() * 0.6, o: Math.random() * 6.28 }; }
-  for (var i = 0; i < 55; i++) P.push(nueva());
-  (function loop() {
+  for (var n = 0; n < 55; n++) P.push(nueva());
+
+  var visible = true, ultimo = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(document.querySelector('.hero'));
+  (function loop(ts) {
+    requestAnimationFrame(loop);
+    if (!visible || ts - ultimo < 33) return; /* ~30 cuadros por segundo y solo si la portada se ve */
+    ultimo = ts;
+    avivar();
     ctx.clearRect(0, 0, W, H);
     P.forEach(function (p, i) {
       p.y -= p.v; p.o += 0.03; p.x += Math.sin(p.o) * 0.4; p.a -= 0.0025;
@@ -260,7 +684,8 @@ footer p { color: var(--humo); margin: 8px 0 0; font-size: 14px; }
       ctx.fillStyle = 'rgba(255,' + (120 + Math.floor(p.r * 40)) + ',40,' + Math.max(0, p.a) + ')';
       ctx.fill();
     });
-    requestAnimationFrame(loop);
-  })();
+  })(0);
 })();
 </script>
+</body>
+</html>

@@ -23,3 +23,10 @@ Quien trabaja aquí es Paola, organizadora del evento. Está aprendiendo a usar 
 - Debe verse bien en celular (la mayoría de la gente entra desde Instagram).
 - El registro real vive en la app de Google Apps Script de la boletera. La página enlaza a `/registro`, y el archivo `_redirects` (de Netlify) lo manda a la dirección de la boletera. Si la dirección de la boletera cambia, solo se cambia en `_redirects`.
 - Nunca pongas datos privados en este repositorio (CLABE, correos de asistentes, PIN de staff): el repositorio es público.
+- Todo texto va en lenguaje incluyente: formas neutras o desdobladas ("quienes asistan", "competidoras y competidores"). Nada de "todes", "x" ni "@".
+
+## Datos fáciles de cambiar (al inicio del `<script>` de `index.html`)
+- `FASES`: precios y fechas del Full Pass. El termómetro y el botón de la portada se actualizan solos.
+- `ARTISTAS`: las personas artistas ya anunciadas. Las tarjetas que faltan para llegar a `TOTAL_ARTISTAS` salen como "Por revelar". Fotos en `img/artistas/`.
+- `GALERIA`: fotos y videos de ediciones pasadas, guardados en `img/galeria/`. Si está vacía se ven espacios "Muy pronto".
+- El horario está escrito directo en el HTML, en la sección `id="horario"`, y es tentativo.
