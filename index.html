@@ -143,7 +143,16 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 
 /* ---------- CUERPO · MENTE · ALMA ---------- */
 .ritual { border-top: 1px solid var(--linea); }
-.pilar { display: grid; gap: 6px 24px; padding-block: 22px 26px; border-bottom: 1px solid var(--linea); }
+.pilar { display: grid; gap: 18px 32px; padding-block: 26px 34px; border-bottom: 1px solid var(--linea); }
+.pilar-texto { display: grid; gap: 8px; align-content: end; }
+.vision p { font-size: 17px; line-height: 1.65; max-width: 62ch; }
+.vision-cta { display: flex; justify-content: center; padding-block: 18px 70px; }
+.termica { position: relative; margin: 0; aspect-ratio: 4 / 5; max-height: 62vh; overflow: hidden; background: #000; border: 1px solid var(--linea); }
+.termica img { width: 100%; height: 100%; object-fit: cover; filter: url(#termico) contrast(1.15); transform: scale(1.04); transition: transform 1.6s ease; }
+.pilar.visto .termica img { transform: scale(1); }
+.termica .provisional { position: absolute; left: 12px; bottom: 10px; z-index: 1; font: 600 10px var(--texto); letter-spacing: .24em; text-transform: uppercase; color: rgba(255,243,232,.7); }
+.termica::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .28; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
 .pilar:last-child { border-bottom: 0; }
 .pilar .num { color: var(--oro); }
 .pilar h3 { margin: 0; font: 700 clamp(68px, 21vw, 170px)/.86 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px rgba(255,243,232,.55); }
@@ -155,7 +164,7 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 .pilar ul { margin: 6px 0 0; padding: 0; list-style: none; color: var(--humo); font-size: 15px; display: grid; gap: 4px; }
 .pilar li { display: flex; gap: 10px; align-items: baseline; }
 .pilar li .estrella { color: var(--rojo); width: .7em; height: .7em; flex: none; }
-@media (min-width: 900px) { .pilar { grid-template-columns: 80px 1.4fr 1fr; align-items: end; } .pilar .num { align-self: start; padding-top: 18px; } }
+@media (min-width: 900px) { .pilar { grid-template-columns: 1fr 1.2fr; align-items: end; } .pilar:nth-child(2) .termica { order: 2; } .termica { max-height: 70vh; } }
 
 /* ---------- ARTISTAS ---------- */
 .artistas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-bottom: 56px; }
@@ -347,16 +356,55 @@ body.con-entrada { overflow: hidden; }
   </div>
 </header>
 
-<!-- AVISO: los textos y precios se llenan solos desde FASES -->
-<section class="aviso" id="aviso">
+<!-- VISIÓN: por qué Masters es un entrenamiento. Las fotos van en img/ritual/ (cuerpo.jpg, mente.jpg, alma.jpg)
+     y se pintan solas con el efecto térmico de fuego. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="termico" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0 .18 .55 .86 .98 1"/>
+      <feFuncG type="table" tableValues="0 .01 .04 .25 .6 .93"/>
+      <feFuncB type="table" tableValues=".02 .02 .03 .04 .12 .62"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+<section id="ritual">
   <div class="envoltura pad">
-    <span class="rotulo"><span class="estrella"></span> <span id="avisoFase">Precio de lanzamiento</span></span>
-    <h2 class="aviso-titulo" id="avisoTitulo">El precio sube pronto</h2>
-    <div class="aviso-precios">
-      <div class="hoy"><span>Hoy</span><b id="avisoHoy">$1,850</b></div>
-      <div class="luego"><span id="avisoCuando">Después</span><b id="avisoLuego">$2,100</b></div>
+    <div class="cabeza vision">
+      <span class="rotulo"><span class="estrella"></span> Tercera edición · Entrenamiento de bachata social</span>
+      <h2>No es un congreso. Es un <span class="gotica">entrenamiento.</span></h2>
+      <p>En Masters priorizamos el aprendizaje consciente de la técnica del baile social de bachata. Las y los artistas que nos acompañan tienen una trayectoria que respalda la calidad de lo que aprendes. Cada clase, masterclass y competencia está pensada con un propósito: elevar el nivel de la bachata social.</p>
     </div>
-    <a class="pildora" href="/registro" id="avisoBoton">Comprar Full Pass</a>
+    <div class="ritual">
+      <article class="pilar aparece">
+        <figure class="termica"><img src="img/ritual/cuerpo.jpg" alt="" loading="lazy" width="800" height="1000"><figcaption class="provisional">Foto muy pronto</figcaption></figure>
+        <div class="pilar-texto">
+          <span class="num rotulo">01</span>
+          <h3>Cuerpo<span class="lleno texto-fuego" aria-hidden="true">Cuerpo</span></h3>
+          <p class="que">La técnica que sostiene tu baile. Clases para mejorar conexión, guía y respuesta.</p>
+          <ul><li><span class="estrella"></span>Clases de técnica aplicada al social</li><li><span class="estrella"></span>Clases de menstyle</li></ul>
+        </div>
+      </article>
+      <article class="pilar aparece">
+        <figure class="termica"><img src="img/ritual/mente.jpg" alt="" loading="lazy" width="800" height="1000"><figcaption class="provisional">Foto muy pronto</figcaption></figure>
+        <div class="pilar-texto">
+          <span class="num rotulo">02</span>
+          <h3>Mente<span class="lleno texto-fuego" aria-hidden="true">Mente</span></h3>
+          <p class="que">Conceptualizar y ordenar el conocimiento para darle estructura a tu baile y poder escuchar, entender y decidir de acuerdo con la música.</p>
+          <ul><li><span class="estrella"></span>Masterclass de musicalidad</li><li><span class="estrella"></span>Improvisación en el Jack and Jill</li><li><span class="estrella"></span>Jam Sessions: batallas 1 a 1 de solistas</li></ul>
+        </div>
+      </article>
+      <article class="pilar aparece">
+        <figure class="termica"><img src="img/ritual/alma.jpg" alt="" loading="lazy" width="800" height="1000"><figcaption class="provisional">Foto muy pronto</figcaption></figure>
+        <div class="pilar-texto">
+          <span class="num rotulo">03</span>
+          <h3>Alma<span class="lleno texto-fuego" aria-hidden="true">Alma</span></h3>
+          <p class="que">Donde todo se junta: la pista. Dos noches de social con artistas de México y del mundo, y una comunidad que entrena junta.</p>
+          <ul><li><span class="estrella"></span>Dos noches de social</li><li><span class="estrella"></span>Artistas de México y del mundo</li><li><span class="estrella"></span>Una comunidad que entrena junta</li></ul>
+        </div>
+      </article>
+    </div>
+    <div class="vision-cta"><a class="pildora" href="/registro">Quiero entrenar</a></div>
   </div>
 </section>
 
@@ -364,36 +412,6 @@ body.con-entrada { overflow: hidden; }
 
 <main>
   <!-- ===== CUERPO · MENTE · ALMA ===== -->
-  <section id="ritual">
-    <div class="lateral vertical" aria-hidden="true">Masters <b>·</b> Sensual <b>·</b> Flow</div>
-    <div class="envoltura pad">
-      <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 01 · El ritual</span>
-        <h2>No es un congreso, es un <span class="gotica">ritual</span></h2>
-        <p>Un fin de semana para entrenar la técnica del baile social de bachata: lo que de verdad usas en la pista. Lo vivimos en tres partes.</p>
-      </div>
-      <div class="ritual">
-        <article class="pilar aparece">
-          <span class="num rotulo">01</span>
-          <h3>Cuerpo<span class="lleno texto-fuego" aria-hidden="true">Cuerpo</span></h3>
-          <div><p class="que">La técnica que sostiene tu baile.</p>
-          <ul><li><span class="estrella"></span>Clases de técnica aplicada al social</li><li><span class="estrella"></span>Conexión, guía y respuesta</li><li><span class="estrella"></span>Menstyle y estilo personal</li></ul></div>
-        </article>
-        <article class="pilar aparece">
-          <span class="num rotulo">02</span>
-          <h3>Mente<span class="lleno texto-fuego" aria-hidden="true">Mente</span></h3>
-          <div><p class="que">Escuchar, entender y decidir en la música.</p>
-          <ul><li><span class="estrella"></span>Masterclass de musicalidad</li><li><span class="estrella"></span>Improvisación en el Jack and Jill</li><li><span class="estrella"></span>Jam Sessions: batallas 1 a 1 de solistas</li></ul></div>
-        </article>
-        <article class="pilar aparece">
-          <span class="num rotulo">03</span>
-          <h3>Alma<span class="lleno texto-fuego" aria-hidden="true">Alma</span></h3>
-          <div><p class="que">Donde todo se junta: la pista.</p>
-          <ul><li><span class="estrella"></span>Dos noches de social</li><li><span class="estrella"></span>Artistas de México y del mundo</li><li><span class="estrella"></span>Una comunidad que entrena junta</li></ul></div>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <!-- ===== ARTISTAS =====
        Para revelar a una persona artista: en el script de abajo busca "ARTISTAS"
@@ -645,7 +663,7 @@ var GALERIA = [];
   var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   function fechaBonita(t) { var d = new Date(t + 'T12:00:00'); return d.getDate() + ' de ' + MESES[d.getMonth()]; }
   var aviso = document.getElementById('aviso');
-  if (activa) {
+  if (activa && aviso) {
     var faltan = Math.max(1, Math.ceil((new Date(activa.hasta + 'T23:59:59') - hoy) / 864e5));
     document.getElementById('avisoFase').textContent = 'Precio de ' + activa.nombre.toLowerCase();
     document.getElementById('avisoHoy').textContent = fmt(activa.precio);
