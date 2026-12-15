@@ -208,7 +208,7 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 
 /* ---------- GINEBRA ---------- */
 #ginebra { background: #090909; overflow: hidden; }
-#semitono { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#semitono { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .4; } /* filtro negro encima: baja el brillo de los puntos */
 #ginebra::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 60% 22% at 50% 15%, rgba(5,2,2,.85), rgba(5,2,2,0)), linear-gradient(180deg, rgba(5,2,2,.6), rgba(5,2,2,.3) 35%, rgba(5,2,2,.15) 50%, rgba(5,2,2,.5) 72%, rgba(5,2,2,.7)); }
 #ginebra > .envoltura { position: relative; z-index: 2; }
 .cabeza.centrada { justify-items: center; text-align: center; }
