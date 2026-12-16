@@ -77,10 +77,13 @@ img { max-width: 100%; display: block; }
 
 /* ---------- PORTADA: fondo vivo tipo aurora, logo, fecha y botón ---------- */
 .hero { position: relative; overflow: hidden; background: #0f0302; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+.hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; filter: saturate(.85) contrast(1.05); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 70% 45% at 50% 50%, rgba(10,2,2,.55), rgba(10,2,2,.15) 75%), linear-gradient(180deg, rgba(10,2,2,.45), rgba(70,10,4,.2) 45%, rgba(10,2,2,.8)); }
+.credito { position: absolute; right: 14px; bottom: 12px; z-index: 2; font: 600 10px var(--texto); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,243,232,.7); text-decoration: none; }
 .hero #aura { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
-.hero-centro { position: relative; z-index: 1; display: grid; justify-items: center; gap: 18px; text-align: center; padding-block: 90px 70px; }
+.hero-centro { position: relative; z-index: 2; display: grid; justify-items: center; gap: 18px; text-align: center; padding-block: 90px 70px; }
 .hero-centro .logo { width: min(90vw, 720px); height: auto; filter: drop-shadow(0 10px 40px rgba(0,0,0,.55)); }
 .hero-fecha { margin: 10px 0 0; font: 600 clamp(14px, 4vw, 19px)/1.5 var(--texto); letter-spacing: .14em; text-transform: uppercase; color: var(--hueso); }
 .hero-fecha span { font-size: .78em; letter-spacing: .18em; color: var(--humo); }
@@ -355,7 +358,8 @@ body.con-entrada { overflow: hidden; }
 
 <!-- ===== PORTADA: el póster 2027 es la protagonista ===== -->
 <header class="hero" id="inicio">
-  <canvas id="aura" aria-hidden="true"></canvas>
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="img/portada-2026.jpg" aria-hidden="true"><source src="video/portada-2026.mp4" type="video/mp4"></video>
+  <a class="credito" href="https://instagram.com/reflejoofficial" target="_blank" rel="noopener">Video: @reflejoofficial</a>
   <div class="hero-centro pad">
     <h1 style="margin:0"><picture><source srcset="img/logo-msf.webp" type="image/webp"><img class="logo" src="img/logo-msf.png" width="1200" height="346" alt="Masters Sensual Flow"></picture></h1>
     <p class="hero-fecha">17 y 18 de abril 2027<br><span>Ícaro · Ciudad de México</span></p>
