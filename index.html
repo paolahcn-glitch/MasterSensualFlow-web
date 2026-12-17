@@ -430,8 +430,7 @@ body.con-entrada { overflow: hidden; }
       <article class="pilar aparece">
         <figure class="foto-fuego">
           <img src="img/ritual/cuerpo.jpg" alt="" loading="lazy" width="900" height="1125">
-          <span class="num">01</span><span class="vert vertical" aria-hidden="true">Técnica</span>
-          <figcaption class="provisional">Foto provisional</figcaption>
+          <span class="vert vertical" aria-hidden="true">Técnica</span>
         </figure>
         <h3 class="palabra">Cuerpo</h3>
         <div class="bloque">
@@ -441,8 +440,7 @@ body.con-entrada { overflow: hidden; }
       <article class="pilar aparece">
         <figure class="foto-fuego">
           <img src="img/ritual/mente.jpg" alt="" loading="lazy" width="900" height="1125">
-          <span class="num">02</span><span class="vert vertical" aria-hidden="true">Musicalidad</span>
-          <figcaption class="provisional">Foto provisional</figcaption>
+          <span class="vert vertical" aria-hidden="true">Musicalidad</span>
         </figure>
         <h3 class="palabra">Mente</h3>
         <div class="bloque">
@@ -452,8 +450,7 @@ body.con-entrada { overflow: hidden; }
       <article class="pilar aparece">
         <figure class="foto-fuego">
           <img src="img/ritual/alma.jpg" alt="" loading="lazy" width="900" height="1125">
-          <span class="num">03</span><span class="vert vertical" aria-hidden="true">Social</span>
-          <figcaption class="provisional">Foto provisional</figcaption>
+          <span class="vert vertical" aria-hidden="true">Social</span>
         </figure>
         <h3 class="palabra">Alma</h3>
         <div class="bloque">
@@ -475,7 +472,7 @@ body.con-entrada { overflow: hidden; }
     <div class="brillo" aria-hidden="true"></div>
     <div class="envoltura pad">
       <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 02 · Line up 2027</span>
+        <span class="rotulo"><span class="estrella"></span> Line up 2027</span>
         <h2>Quienes marcan el <span class="gotica">nivel</span></h2>
         <p>Cada semana revelamos a alguien nuevo. Síguenos en <a href="https://instagram.com/masterssensualflow" target="_blank" rel="noopener">@masterssensualflow</a> para enterarte primero.</p>
       </div>
@@ -490,7 +487,7 @@ body.con-entrada { overflow: hidden; }
     <canvas id="rayos" aria-hidden="true"></canvas>
     <div class="envoltura pad">
       <div class="cabeza centrada">
-        <span class="rotulo"><span class="estrella"></span> 03 · Competencia</span>
+        <span class="rotulo"><span class="estrella"></span> Competencia</span>
         <picture><source srcset="img/logo-jack-jill.webp" type="image/webp"><img class="logo-jj" src="img/logo-jack-jill.png" width="1200" height="465" alt="Jack &amp; Jill Masters" loading="lazy"></picture>
         <h2>Tu camino a <span class="gotica">Ginebra</span></h2>
         <p>Master Sensual Flow es el último evento en México con pase a la final del Bachata Social World Cup 2027 en Ginebra, Suiza.</p>
@@ -521,7 +518,7 @@ body.con-entrada { overflow: hidden; }
   <section id="ediciones">
     <div class="envoltura pad">
       <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 04 · Ediciones pasadas</span>
+        <span class="rotulo"><span class="estrella"></span> Ediciones pasadas</span>
         <h2>Así se vive <span class="gotica">Masters</span></h2>
       </div>
       <div class="recaps">
@@ -547,7 +544,7 @@ body.con-entrada { overflow: hidden; }
   <section id="horario" hidden>
     <div class="envoltura pad">
       <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 05 · El fin de semana</span>
+        <span class="rotulo"><span class="estrella"></span> El fin de semana</span>
         <h2>De la clase a la <span class="gotica">pista</span></h2>
       </div>
       <div class="pestanas" role="tablist" aria-label="Días del evento">
@@ -580,7 +577,7 @@ body.con-entrada { overflow: hidden; }
   <section id="pases">
     <div class="envoltura pad">
       <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 05 · Full Pass</span>
+        <span class="rotulo"><span class="estrella"></span> Full Pass</span>
         <h2>Inscríbete antes de que suba el <span class="gotica">fuego</span></h2>
       </div>
       <div class="precio-hoy">
@@ -617,7 +614,7 @@ body.con-entrada { overflow: hidden; }
   <section id="sede">
     <div class="envoltura pad">
       <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 06 · Dónde</span>
+        <span class="rotulo"><span class="estrella"></span> Dónde</span>
         <h2>La <span class="gotica">sede</span></h2>
       </div>
       <div class="sede">
@@ -632,7 +629,7 @@ body.con-entrada { overflow: hidden; }
   <section id="preguntas">
     <div class="envoltura pad">
       <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 07 · Dudas</span>
+        <span class="rotulo"><span class="estrella"></span> Dudas</span>
         <h2>Preguntas</h2>
       </div>
       <div class="preguntas">
@@ -753,7 +750,6 @@ var GALERIA = [];
     var c = el('article', 'artista anunciada');
     var fig = el('figure', 'foto');
     if (a.foto) { var im = document.createElement('img'); im.src = a.foto; im.alt = a.nombre; im.loading = 'lazy'; fig.appendChild(im); }
-    fig.appendChild(el('span', 'num', dos(i + 1)));
     c.appendChild(fig);
     c.appendChild(el('h3', null, a.nombre));
     var bl = el('div', 'bloque');
@@ -765,7 +761,6 @@ var GALERIA = [];
   });
   for (var i = ARTISTAS.length; i < TOTAL_ARTISTAS; i++) {
     var o = el('div', 'artista oculto'); o.setAttribute('aria-label', 'Artista por revelar');
-    o.appendChild(el('span', 'num', dos(i + 1)));
     o.appendChild(el('div', 'signo', '?'));
     o.appendChild(el('span', 'rev', 'Por revelar'));
     lista.appendChild(o);
