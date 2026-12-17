@@ -207,6 +207,7 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 .visor { padding: 0; border: 0; background: #000; max-width: 100vw; max-height: 100vh; width: min(100vw, 56.25vh); }
 .visor::backdrop { background: rgba(0,0,0,.9); }
 .visor video { display: block; width: 100%; max-height: 100vh; }
+.visor .yt iframe { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 100vh; border: 0; }
 .visor .cerrar { position: absolute; z-index: 1; top: 8px; right: 8px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 
 /* ---------- HORARIO ---------- */
@@ -495,7 +496,7 @@ body.con-entrada { overflow: hidden; }
         <h2>Así se vive <span class="gotica">Masters</span></h2>
       </div>
       <div class="recaps">
-        <button class="recap" type="button" data-video="video/recap-2025.mp4" aria-label="Ver recap 2025 con sonido">
+        <button class="recap" type="button" data-yt="JePGj3JcPUQ" aria-label="Ver recap 2025 con sonido">
           <video muted loop playsinline autoplay preload="metadata" poster="img/recap-2025.jpg" aria-hidden="true"><source src="video/recap-2025-corto.mp4" type="video/mp4"></video>
           <span class="anio">2025</span>
           <span class="rev">2025 · Primera edición</span>
@@ -509,7 +510,7 @@ body.con-entrada { overflow: hidden; }
         </button>
       </div>
     </div>
-    <dialog class="visor" id="visorRecap"><button class="cerrar" type="button" aria-label="Cerrar">×</button><video controls playsinline preload="none"></video></dialog>
+    <dialog class="visor" id="visorRecap"><button class="cerrar" type="button" aria-label="Cerrar">×</button><video controls playsinline preload="none"></video><div class="yt"></div></dialog>
   </section>
 
   <!-- ===== HORARIO ===== -->
@@ -1179,17 +1180,24 @@ var GALERIA = [];
 (function () {
   var visor = document.getElementById('visorRecap');
   if (!visor) return;
-  var v = visor.querySelector('video');
+  var v = visor.querySelector('video'), caja = visor.querySelector('.yt');
   document.querySelectorAll('.recap').forEach(function (b) {
     b.addEventListener('click', function () {
-      v.src = b.getAttribute('data-video');
+      var yt = b.getAttribute('data-yt');
+      if (yt) { /* video en YouTube (no listado): solo se carga al tocar */
+        v.hidden = true;
+        caja.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&playsinline=1&rel=0" title="Recap Master Sensual Flow" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        if (visor.showModal) visor.showModal(); else visor.setAttribute('open', '');
+        return;
+      }
+      v.hidden = false; v.src = b.getAttribute('data-video');
       if (visor.showModal) visor.showModal(); else visor.setAttribute('open', '');
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     });
   });
-  function cierra() { v.pause(); v.removeAttribute('src'); v.load(); if (visor.open && visor.close) visor.close(); else visor.removeAttribute('open'); }
+  function cierra() { caja.innerHTML = ''; v.pause(); v.removeAttribute('src'); v.load(); if (visor.open && visor.close) visor.close(); else visor.removeAttribute('open'); }
   visor.querySelector('.cerrar').addEventListener('click', cierra);
-  visor.addEventListener('cancel', function () { v.pause(); });
+  visor.addEventListener('cancel', function () { caja.innerHTML = ''; v.pause(); });
   visor.addEventListener('click', function (e) { if (e.target === visor) cierra(); });
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.recap video').forEach(function (x) { x.removeAttribute('autoplay'); x.pause(); });
 })();
