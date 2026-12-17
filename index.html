@@ -283,6 +283,25 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 .pie-pases p { margin: 0; font-size: 13px; max-width: 52ch; color: var(--humo); }
 
 /* ---------- REGISTRO ---------- */
+/* Pasos de compra "la mecha": el fuego baja por la línea y prende cada paso al hacer scroll */
+.mecha { list-style: none; margin: 0; padding: 4px 0 8px 66px; position: relative; --h: 0%; }
+.mecha::before, .mecha::after { content: ""; position: absolute; left: 24px; top: 10px; width: 3px; border-radius: 3px; }
+.mecha::before { bottom: 10px; background: rgba(221,181,135,.15); }
+.mecha::after { height: var(--h); max-height: calc(100% - 20px); background: linear-gradient(var(--rojo), var(--ambar)); box-shadow: 0 0 14px var(--fuego); }
+.mecha .chispa { position: absolute; left: 13px; top: calc(min(var(--h), 100% - 20px) - 2px); width: 25px; height: 25px; border-radius: 50%; z-index: 2; pointer-events: none;
+  background: radial-gradient(#fff3d0, var(--ambar) 35%, rgba(192,67,29,0) 70%); animation: chisporrotea .35s ease-in-out infinite alternate; }
+@keyframes chisporrotea { to { transform: scale(1.25); opacity: .8; } }
+.mecha .paso { position: relative; z-index: 1; padding: 14px 0 22px; opacity: .45; transition: opacity .5s; }
+.mecha .paso.on { opacity: 1; }
+.mecha .bola { position: absolute; left: -66px; top: 10px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--linea); background: var(--noche); color: var(--humo); z-index: 1; transition: all .5s; }
+.mecha .bola svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mecha .paso.on .bola { border-color: var(--ambar); color: var(--ambar); background: #2a0804; box-shadow: 0 0 18px rgba(240,160,75,.45); }
+.mecha .n { display: block; font: 700 12px var(--texto); letter-spacing: .2em; color: var(--rojo); }
+.mecha b { display: block; font: 700 22px/1.1 var(--display); text-transform: uppercase; }
+.mecha .d { color: var(--humo); font-size: 14px; }
+@media (min-width: 820px) { .mecha { max-width: 620px; } }
+@media (prefers-reduced-motion: reduce) { .mecha .chispa { animation: none; } }
+.titulo-pasos { margin: 40px 0 14px; font: 700 13px/1.3 var(--texto); letter-spacing: .24em; text-transform: uppercase; color: var(--oro); }
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--linea); counter-reset: paso; }
 @media (min-width: 820px) { .pasos { grid-template-columns: repeat(4, 1fr); } }
 .pasos li { counter-increment: paso; padding-block: 18px; border-bottom: 1px solid var(--linea); display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; }
@@ -565,7 +584,7 @@ body.con-entrada { overflow: hidden; }
     <div class="envoltura pad">
       <div class="cabeza">
         <span class="rotulo"><span class="estrella"></span> 05 · Full Pass</span>
-        <h2>Mientras más tarde, más <span class="gotica">calor</span></h2>
+        <h2>Inscríbete antes de que suba el <span class="gotica">fuego</span></h2>
       </div>
       <div class="precio-hoy">
         <div class="monto texto-fuego" id="precioHoy">$1,850</div>
@@ -574,34 +593,22 @@ body.con-entrada { overflow: hidden; }
       <div class="barra-calor" id="barraCalor" aria-hidden="true"></div>
       <div class="fases" id="fases"></div>
       <ul class="incluye">
-        <li><span class="estrella"></span>Todas las clases y masterclass</li>
-        <li><span class="estrella"></span>Las tres noches de social</li>
-        <li><span class="estrella"></span>Ver el Jack and Jill y las Jam Sessions</li>
-        <li><span class="estrella"></span>Derecho a inscribirte a competencia</li>
+        <li><span class="estrella"></span>Todas las clases de entrenamiento</li>
+        <li><span class="estrella"></span>Tres noches de social</li>
+        <li><span class="estrella"></span>Ver las competencias (Jack and Jill y solistas)</li>
+        <li><span class="estrella"></span>Derecho a inscripción a las competencias</li>
       </ul>
+      <h3 class="titulo-pasos" id="registro">Aparta tu lugar</h3>
+      <ol class="mecha" id="mecha">
+        <span class="chispa" aria-hidden="true"></span>
+        <li class="paso"><span class="bola" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="2"/><path d="M11 11h10M11 16h10M11 21h6"/></svg></span><span class="n">01</span><b>Llena tus datos</b><span class="d">Nombre, correo, WhatsApp, rol y nivel.</span></li>
+        <li class="paso"><span class="bola" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 12l12-7 12 7M6 12v12M12 12v12M20 12v12M26 12v12M4 27h24"/></svg></span><span class="n">02</span><b>Transfiere</b><span class="d">Te mostramos la CLABE y el monto exacto de tu fase.</span></li>
+        <li class="paso"><span class="bola" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 21V7M10 13l6-6 6 6M6 21v5h20v-5"/></svg></span><span class="n">03</span><b>Sube tu comprobante</b><span class="d">Recibes tu folio al momento.</span></li>
+        <li class="paso"><span class="bola" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 9h24v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z"/><path d="M19 9v16" stroke-dasharray="2 2.5"/></svg></span><span class="n">04</span><b>Recibe tu boleto</b><span class="d">Te llega por correo con tu QR para la entrada.</span></li>
+      </ol>
       <div class="pie-pases">
         <p>Pago por transferencia SPEI, sin comisiones extra. Tu boleto con código QR llega a tu correo cuando validamos tu pago. La venta cierra el 10 de abril de 2027.</p>
         <a class="boton" href="/registro">Comprar Full Pass</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== REGISTRO ===== -->
-  <section id="registro" class="brasa">
-    <div class="envoltura pad">
-      <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 06 · Registro</span>
-        <h2>Aparta tu <span class="gotica">lugar</span></h2>
-      </div>
-      <ol class="pasos">
-        <li><div><b>Llena tus datos</b><span>Nombre, correo, WhatsApp, rol y nivel.</span></div></li>
-        <li><div><b>Transfiere</b><span>Te mostramos la CLABE y el monto exacto de tu fase.</span></div></li>
-        <li><div><b>Sube tu comprobante</b><span>Recibes tu folio al momento.</span></div></li>
-        <li><div><b>Recibe tu boleto</b><span>Te llega por correo con tu QR para la entrada.</span></div></li>
-      </ol>
-      <div class="ir-registro">
-        <p>El registro y el pago se hacen en nuestra boletera oficial. Ten a la mano tu comprobante.</p>
-        <a class="boton claro" href="/registro">Registrarme</a>
       </div>
     </div>
   </section>
@@ -613,7 +620,7 @@ body.con-entrada { overflow: hidden; }
   <section id="sede">
     <div class="envoltura pad">
       <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 07 · Dónde</span>
+        <span class="rotulo"><span class="estrella"></span> 06 · Dónde</span>
         <h2>La <span class="gotica">sede</span></h2>
       </div>
       <div class="sede">
@@ -628,7 +635,7 @@ body.con-entrada { overflow: hidden; }
   <section id="preguntas">
     <div class="envoltura pad">
       <div class="cabeza">
-        <span class="rotulo"><span class="estrella"></span> 08 · Dudas</span>
+        <span class="rotulo"><span class="estrella"></span> 07 · Dudas</span>
         <h2>Preguntas</h2>
       </div>
       <div class="preguntas">
@@ -1186,6 +1193,23 @@ var GALERIA = [];
   var visible = false;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv); else visible = true;
   (function loop() { requestAnimationFrame(loop); if (visible && !document.hidden) pinta(); })();
+})();
+/* =====================================================================
+   LA MECHA: al bajar, el fuego recorre la línea y prende cada paso
+   ===================================================================== */
+(function () {
+  var m = document.getElementById('mecha');
+  if (!m) return;
+  var pasos = m.querySelectorAll('.paso');
+  function pinta() {
+    var r = m.getBoundingClientRect(), punto = window.innerHeight * 0.65;
+    var h = Math.max(0, Math.min(r.height, punto - r.top));
+    m.style.setProperty('--h', h + 'px');
+    pasos.forEach(function (p) { p.classList.toggle('on', p.offsetTop + 30 <= h); });
+  }
+  window.addEventListener('scroll', pinta, { passive: true });
+  window.addEventListener('resize', pinta);
+  pinta();
 })();
 /* =====================================================================
    RECAPS: al tocar un video se abre en grande con sonido
