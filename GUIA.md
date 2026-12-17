@@ -49,3 +49,10 @@ Trucos:
 3. No cambies nada en la configuración: es una página sencilla. Dale **Deploy**.
 4. Netlify te da una dirección tipo `algo.netlify.app`. En **Site configuration → Change site name** puedes ponerle `mastersensualflow`.
 5. Si luego compras un dominio propio, se conecta en **Domain management**.
+
+## Cosas que vas a cambiar seguido
+
+- **Revelar a una persona artista:** "Revela a Ozkar Hernández en la página, es de CDMX, especialista en bachata tradicional, su Instagram es bachateros_con_ashe". Si tienes su foto, súbela primero a `img/artistas/`.
+- **Agregar fotos de ediciones pasadas:** súbelas a `img/galeria/` y pide "Agrega a la galería las fotos nuevas de img/galeria".
+- **Cambiar el horario:** "En el horario del sábado, la masterclass ahora es a las 17:30".
+- **Cambiar un precio:** "La preventa ahora cuesta $2,150". El termómetro se ajusta solo.
