@@ -176,6 +176,18 @@ section { position: relative; border-bottom: 1px solid var(--linea); }
 }
 
 /* ---------- ARTISTAS ---------- */
+/* Fondo de artistas: resplandor naranja que respira sobre azul noche, con grano.
+   La capa es "sticky": acompaña a la pantalla mientras se recorre la sección. */
+#artistas { background: #070a14; overflow: clip; }
+#artistas .brillo { position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; pointer-events: none; overflow: hidden; }
+#artistas .brillo::before { content: ""; position: absolute; inset: -20%;
+  background: radial-gradient(ellipse 62% 52% at 50% 45%, rgba(240,118,34,1), rgba(205,86,30,.75) 32%, rgba(100,42,30,.38) 62%, rgba(7,10,20,0) 92%);
+  animation: respira 9s ease-in-out infinite alternate; }
+#artistas .brillo::after { content: ""; position: absolute; inset: 0; opacity: .32; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+#artistas .envoltura { position: relative; z-index: 1; }
+@keyframes respira { 0% { transform: translate(-5%, 3%) scale(1); } 50% { transform: translate(3%, -2%) scale(1.1); } 100% { transform: translate(6%, 2%) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { #artistas .brillo::before { animation: none; } }
 .artistas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-bottom: 56px; }
 .artista { position: relative; min-width: 0; }
 .artista.anunciada { grid-column: 1 / -1; }
@@ -443,7 +455,8 @@ body.con-entrada { overflow: hidden; }
   <!-- ===== ARTISTAS =====
        Para revelar a una persona artista: en el script de abajo busca "ARTISTAS"
        y llena sus datos. Las tarjetas que sobran se muestran como "Por revelar". -->
-  <section id="artistas" class="brasa">
+  <section id="artistas">
+    <div class="brillo" aria-hidden="true"></div>
     <div class="envoltura pad">
       <div class="cabeza">
         <span class="rotulo"><span class="estrella"></span> 02 · Line up 2027</span>
