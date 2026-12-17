@@ -374,7 +374,10 @@ body.con-entrada { overflow: hidden; }
 
 <!-- ===== PORTADA: el póster 2027 es la protagonista ===== -->
 <header class="hero" id="inicio">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="img/portada-2026.jpg" aria-hidden="true"><source src="video/portada-2026.mp4" type="video/mp4"></video>
+  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="none" poster="img/portada-2026.jpg" aria-hidden="true"></video>
+  <script>/* Celular vertical: versión recortada y ligera. Compu: versión horizontal. */
+  (function(){var v=document.getElementById('heroVideo');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  v.src=(window.innerWidth<700&&window.innerHeight>window.innerWidth)?'video/portada-2026-cel.mp4':'video/portada-2026.mp4';v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>
   <a class="credito" href="https://instagram.com/reflejoofficial" target="_blank" rel="noopener">Video: @reflejoofficial</a>
   <div class="hero-centro pad">
     <h1 style="margin:0"><picture><source srcset="img/logo-msf.webp" type="image/webp"><img class="logo" src="img/logo-msf.png" width="1200" height="346" alt="Masters Sensual Flow"></picture></h1>
