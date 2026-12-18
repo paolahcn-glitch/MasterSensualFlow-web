@@ -21,7 +21,7 @@ Quien trabaja aquí es Paola, organizadora del evento. Está aprendiendo a usar 
 ## Reglas técnicas
 - Es una página estática: un solo `index.html` con CSS y JavaScript adentro, e imágenes en `img/`. No hace falta instalar nada.
 - Debe verse bien en celular (la mayoría de la gente entra desde Instagram).
-- El registro real vive en la app de Google Apps Script de la boletera. La página enlaza a `/registro`, y el archivo `_redirects` (de Netlify) lo manda a la dirección de la boletera. Si la dirección de la boletera cambia, solo se cambia en `_redirects`.
+- El registro real vive en la app de Google Apps Script de la boletera. La página enlaza a `/registro` (`registro.html`): en un navegador normal manda directo a `/boletera`, y `_redirects` (de Netlify) lleva `/boletera` a la dirección de la boletera. Dentro de Instagram/Facebook/TikTok la boletera sale en blanco, así que `registro.html` muestra cómo abrirla en el navegador. Si la dirección de la boletera cambia, solo se cambia en `_redirects`. Los links de escuelas aliadas (`/registro?escuela=CÓDIGO`) conservan el código.
 - Nunca pongas datos privados en este repositorio (CLABE, correos de asistentes, PIN de staff): el repositorio es público.
 - Todo texto va en lenguaje incluyente: formas neutras o desdobladas ("quienes asistan", "competidoras y competidores"). Nada de "todes", "x" ni "@".
 
