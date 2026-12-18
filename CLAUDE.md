@@ -7,7 +7,7 @@ Quien trabaja aquí es Paola, organizadora del evento. Está aprendiendo a usar 
 - 16, 17 y 18 de abril de 2027 (Paola lo pidió así el 17 dic 2026; la página y el póster dicen 16-18).
 - Sede: Centro Social y Cultural Ícaro, C. Amado Nervo 53, Col. Agricultura, Ciudad de México. Explanada grande y piso de arriba abierto. No se permite alcohol.
 - Incluye clases, masterclass, Jack and Jill (pasa a Geneva World Bachata Cup), Jam Sessions (con Bachata Social Congress Colombia) y tres noches de social.
-- Full Pass por fases: Lanzamiento $1,850 (30 nov al 31 dic 2026), Preventa $2,100 (1 ene al 28 feb 2027), Última fase $2,400 (1 mar al 10 abr 2027). La venta cierra el 10 de abril.
+- Full Pass por fases: Lanzamiento $1,850 (30 nov al 31 dic 2026), Preventa $2,200 (1 ene al 28 feb 2027), Última fase $2,400 (1 mar al 10 abr 2027). La venta cierra el 10 de abril.
 - Pago solo por transferencia SPEI, sin comisiones. El boleto con QR llega por correo cuando se valida el pago.
 - La inscripción al Jack and Jill es aparte, con su propio pago, y solo para quien tiene Full Pass.
 - Instagram: @masterssensualflow (con doble s).
@@ -21,7 +21,7 @@ Quien trabaja aquí es Paola, organizadora del evento. Está aprendiendo a usar 
 ## Reglas técnicas
 - Es una página estática: un solo `index.html` con CSS y JavaScript adentro, e imágenes en `img/`. No hace falta instalar nada.
 - Debe verse bien en celular (la mayoría de la gente entra desde Instagram).
-- El registro real vive en la app de Google Apps Script de la boletera. La página enlaza a `/registro`, y el archivo `_redirects` (de Netlify) lo manda a la dirección de la boletera. Si la dirección de la boletera cambia, solo se cambia en `_redirects`.
+- El registro real vive en la app de Google Apps Script de la boletera. La página enlaza a `/registro` (`registro.html`): en un navegador normal manda directo a `/boletera`, y `_redirects` (de Netlify) lleva `/boletera` a la dirección de la boletera. Dentro de Instagram/Facebook/TikTok la boletera sale en blanco, así que `registro.html` muestra cómo abrirla en el navegador. Si la dirección de la boletera cambia, solo se cambia en `_redirects`. Los links de escuelas aliadas (`/registro?escuela=CÓDIGO`) conservan el código.
 - Nunca pongas datos privados en este repositorio (CLABE, correos de asistentes, PIN de staff): el repositorio es público.
 - Todo texto va en lenguaje incluyente: formas neutras o desdobladas ("quienes asistan", "competidoras y competidores"). Nada de "todes", "x" ni "@".
 
