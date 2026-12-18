@@ -414,11 +414,11 @@ body.con-entrada { overflow: hidden; }
   (function(){var v=document.getElementById('heroVideo');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');
   v.src=(window.innerWidth<700&&window.innerHeight>window.innerWidth)?'video/portada-2026-cel.mp4':'video/portada-2026.mp4';v.preload='auto';v.load();
-  /* iPhone a veces no arranca el video solo: lo reintentamos cuando ya cargó, al volver a la página y al primer toque o scroll */
+  /* iPhone a veces no arranca el video solo (por ejemplo con ahorro de batería): lo reintentamos cuando ya cargó, al volver a la página y al primer toque. Ojo: el iPhone solo acepta como permiso el momento en que se levanta el dedo (touchend) */
   function dale(){if(v.ended)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}window.msfPortada=dale;
   dale();['loadeddata','canplay'].forEach(function(e){v.addEventListener(e,dale);});
   window.addEventListener('pageshow',dale);document.addEventListener('visibilitychange',function(){if(!document.hidden)dale();});
-  ['touchstart','click','scroll'].forEach(function(e){window.addEventListener(e,dale,{passive:true});});
+  ['touchstart','touchend','pointerup','click','scroll'].forEach(function(e){window.addEventListener(e,dale,{passive:true});});
   })();</script>
   <a class="credito" href="https://instagram.com/reflejoofficial" target="_blank" rel="noopener">Video: @reflejoofficial</a>
   <div class="hero-centro pad">
