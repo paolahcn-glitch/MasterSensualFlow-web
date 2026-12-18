@@ -77,6 +77,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- PORTADA: fondo vivo tipo aurora, logo, fecha y botón ---------- */
 .hero { position: relative; overflow: hidden; background: #0f0302; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+.hero-video::-webkit-media-controls, .hero-video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 .hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; filter: saturate(.85) contrast(1.05); }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 70% 45% at 50% 50%, rgba(10,2,2,.55), rgba(10,2,2,.15) 75%), linear-gradient(180deg, rgba(10,2,2,.45), rgba(70,10,4,.2) 45%, rgba(10,2,2,.8)); }
 .credito { position: absolute; right: 14px; bottom: 12px; z-index: 2; font: 600 10px var(--texto); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,243,232,.7); text-decoration: none; }
@@ -411,7 +412,14 @@ body.con-entrada { overflow: hidden; }
   <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="none" poster="img/portada-2026.jpg" aria-hidden="true"></video>
   <script>/* Celular vertical: versión recortada y ligera. Compu: versión horizontal. */
   (function(){var v=document.getElementById('heroVideo');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  v.src=(window.innerWidth<700&&window.innerHeight>window.innerWidth)?'video/portada-2026-cel.mp4':'video/portada-2026.mp4';v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>
+  v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');
+  v.src=(window.innerWidth<700&&window.innerHeight>window.innerWidth)?'video/portada-2026-cel.mp4':'video/portada-2026.mp4';v.preload='auto';v.load();
+  /* iPhone a veces no arranca el video solo: lo reintentamos cuando ya cargó, al volver a la página y al primer toque o scroll */
+  function dale(){if(!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  dale();['loadeddata','canplay'].forEach(function(e){v.addEventListener(e,dale);});
+  window.addEventListener('pageshow',dale);document.addEventListener('visibilitychange',function(){if(!document.hidden)dale();});
+  ['touchstart','click','scroll'].forEach(function(e){window.addEventListener(e,dale,{passive:true});});
+  })();</script>
   <a class="credito" href="https://instagram.com/reflejoofficial" target="_blank" rel="noopener">Video: @reflejoofficial</a>
   <div class="hero-centro pad">
     <h1 style="margin:0"><picture><source srcset="img/logo-msf.webp" type="image/webp"><img class="logo" src="img/logo-msf.png" width="1200" height="346" alt="Masters Sensual Flow"></picture></h1>
