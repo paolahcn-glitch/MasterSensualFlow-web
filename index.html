@@ -415,7 +415,7 @@ body.con-entrada { overflow: hidden; }
   v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');
   v.src=(window.innerWidth<700&&window.innerHeight>window.innerWidth)?'video/portada-2026-cel.mp4':'video/portada-2026.mp4';v.preload='auto';v.load();
   /* iPhone a veces no arranca el video solo: lo reintentamos cuando ya cargó, al volver a la página y al primer toque o scroll */
-  function dale(){if(!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  function dale(){if(v.ended)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}window.msfPortada=dale;
   dale();['loadeddata','canplay'].forEach(function(e){v.addEventListener(e,dale);});
   window.addEventListener('pageshow',dale);document.addEventListener('visibilitychange',function(){if(!document.hidden)dale();});
   ['touchstart','click','scroll'].forEach(function(e){window.addEventListener(e,dale,{passive:true});});
@@ -894,9 +894,13 @@ var GALERIA = [];
   video.preload = 'auto';
   var ext = video.canPlayType('video/mp4; codecs="avc1.42E01E"') ? '.mp4' : '.webm';
   video.src = 'video/fuego-' + (window.innerHeight > window.innerWidth ? 'vertical' : 'horizontal') + ext;
+  video.setAttribute('aria-hidden', 'true');
+  video.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+  caja.appendChild(video); /* iPhone reproduce mejor un video que está dentro de la página */
   var hayVideo = false;
   video.addEventListener('playing', function () { hayVideo = true; });
-  if (!reducir) { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  function prende() { if (reducir || !video.getAttribute('src')) return; var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  prende(); video.addEventListener('canplay', prende);
 
   /* 1. Arma la imagen fija: fondo negro y el póster completo al centro */
   var marco = { x: 0, y: 0, w: 1, h: 1 };
@@ -1022,9 +1026,12 @@ var GALERIA = [];
     try { sessionStorage.setItem('msfEntrada', '1'); } catch (e) {}
     document.body.classList.remove('con-entrada');
     if (caja.parentNode) caja.parentNode.removeChild(caja);
+    if (window.msfPortada) window.msfPortada();
   }
   function entrar() {
     if (quema >= 0) return;
+    /* El toque cuenta como permiso del iPhone: aprovechamos para arrancar el video de la portada */
+    if (window.msfPortada) window.msfPortada();
     caja.classList.add('ardiendo'); window.scrollTo(0, 0);
     document.body.classList.remove('con-entrada');
     if (gl) { caja.style.background = 'transparent'; quema = 0; tQuema = performance.now(); }
